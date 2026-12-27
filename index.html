@@ -2,342 +2,388 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="ToolNova offers free online productivity, text, image and developer tools. Simple, fast and easy to use.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToolNova: Free Online Text, JSON and Productivity Tools</title>
+<meta name="description" content="Free online tools from ToolNova: word counter, case converter, JSON formatter, extra space remover, text copy tool and reading time calculator.">
 <meta name="theme-color" content="#0b1020">
-<title>ToolNova - Free Online Tools</title>
+<link rel="canonical" href="https://online-tools-platform-two.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ToolNova: Free Online Tools">
+<meta property="og:description" content="Count words, convert case, format JSON and more in your browser.">
+<meta property="og:url" content="https://online-tools-platform-two.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1020'/><path d='M9 23V9l14 14V9' fill='none' stroke='%2376e4c2' stroke-width='3'/></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ToolNova","url":"https://online-tools-platform-two.vercel.app/"}</script>
 <style>
+:root{--ink:#0b1020;--mint:#76e4c2;--teal:#087e70;--paper:#f5f7fb;--line:#e1e6ef;--muted:#5b667d}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f7f8fc;color:#182033;line-height:1.6}
-header{background:#0b1020;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:800;color:#76e4c2}
-nav a{color:#dce3f2;text-decoration:none;margin-left:20px;font-size:14px}
-.hero{background:linear-gradient(135deg,#0b1020,#172b50);color:white;text-align:center;padding:85px 20px 75px}
-.hero h1{font-size:clamp(34px,6vw,55px);line-height:1.15;margin-bottom:18px}
-.hero h1 span{color:#76e4c2}
-.hero p{color:#c5cee0;max-width:600px;margin:0 auto 28px}
-.search{max-width:550px;margin:auto;display:flex;background:white;border-radius:10px;padding:6px}
-.search input{flex:1;min-width:0;border:0;outline:0;padding:13px;font-size:15px}
-.search button{background:#087e70;color:white;border:0;border-radius:7px;padding:12px 20px;cursor:pointer}
-.stats{display:flex;justify-content:center;gap:45px;margin-top:30px;color:#c5cee0;font-size:13px}
-.container{max-width:1150px;margin:auto;padding:55px 20px}
-.section-title{text-align:center;margin-bottom:30px}
-.section-title h2{font-size:30px;margin-bottom:8px}
-.section-title p{color:#68738a}
-.categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
-.cat{border:1px solid #dfe4ee;background:white;padding:9px 17px;border-radius:25px;cursor:pointer;color:#364158}
-.cat.active,.cat:hover{background:#087e70;color:white;border-color:#087e70}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:white;border:1px solid #e8ebf2;border-radius:13px;padding:23px;transition:.2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 10px 30px #172b5010}
-.card .icon{font-size:30px;margin-bottom:12px}
-.card h3{font-size:17px;margin-bottom:7px}
-.card p{font-size:13px;color:#68738a;margin-bottom:17px}
-.card button{background:#e7f5f1;color:#087e70;border:0;padding:9px 14px;border-radius:7px;cursor:pointer;font-weight:600}
-.tool-box{background:white;border:1px solid #e5e9f0;border-radius:14px;padding:25px;margin-top:35px;display:none}
-.tool-box textarea{width:100%;height:120px;padding:13px;border:1px solid #dce2ec;border-radius:8px;margin:15px 0;font:14px Arial}
-.tool-box button{background:#087e70;color:white;border:0;border-radius:7px;padding:11px 17px;cursor:pointer;margin:4px}
-#result{margin-top:15px;color:#087e70;font-weight:bold}
-footer{background:#0b1020;color:#bdc6d8;padding:40px 7%;text-align:center}
-footer .logo{margin-bottom:10px}
-footer a{color:#76e4c2;text-decoration:none;margin:0 8px}
-@media(max-width:600px){header{padding:17px 5%}nav a{margin-left:10px;font-size:12px}.hero{padding:65px 17px}.stats{gap:15px;flex-wrap:wrap}.container{padding:40px 17px}}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:75px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:#182033;line-height:1.6}
+a{color:var(--teal)}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{background:var(--ink);position:sticky;top:0;z-index:50}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:66px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:800;color:var(--mint);text-decoration:none}
+nav{display:flex;gap:24px}
+nav a{color:#e3e8f5;text-decoration:none;font-size:15px}
+#menu{display:none;background:none;border:1px solid #3a4666;color:#fff;border-radius:8px;padding:6px 12px}
+.hero{background:var(--ink);color:#fff;padding:64px 0 72px;border-radius:0 0 32px 32px}
+.hero h1{font-size:clamp(34px,7vw,62px);line-height:1.08;letter-spacing:-.03em;max-width:720px}
+.hero p{color:#c5cee0;max-width:540px;margin:18px 0 28px;font-size:17px}
+.search{display:flex;gap:6px;background:#fff;border-radius:14px;padding:6px;max-width:600px}
+.search input{flex:1;min-width:0;border:0;padding:12px;font-size:16px;border-radius:9px}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:0;border-radius:9px;padding:11px 18px;font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.12)}
+#status{margin-top:10px;min-height:24px;color:var(--mint);font-size:14px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.picks button{background:#17213b;color:#e3e8f5;border:1px solid #2d3a5c;border-radius:30px;padding:7px 14px;font-size:14px}
+section{padding-top:56px}
+h2{font-size:clamp(25px,4vw,34px);letter-spacing:-.02em;line-height:1.2;margin-bottom:8px}
+.lead{color:var(--muted);max-width:640px;margin-bottom:22px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 10px}
+.filters button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#182033;border-radius:30px;padding:8px 16px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--mint);border-color:var(--ink)}
+.group{margin-top:28px}
+.group h3{font-size:19px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--teal)}
+.icon{font-size:24px;background:#e7f5f1;color:var(--teal);border-radius:10px;width:46px;height:46px;display:grid;place-items:center;margin-bottom:12px;font-weight:700}
+.card h4{font-size:17px}
+.card p{font-size:14px;color:var(--muted);margin:4px 0 16px;flex:1}
+.card.soon{background:transparent;border-style:dashed}
+.card.soon:hover{transform:none;border-color:var(--line)}
+.tag{font-size:13px;color:var(--muted);font-weight:600}
+#toolBox{background:#fff;border:2px solid var(--teal);border-radius:16px;padding:20px;margin-top:18px}
+.toolhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#closeTool{background:none;border:0;font-size:26px;color:var(--muted)}
+#toolInput{width:100%;height:170px;margin:12px 0;padding:12px;border:1px solid #cdd5e3;border-radius:9px;resize:vertical;font-size:16px}
+#actions{display:flex;gap:8px;flex-wrap:wrap}
+#result{margin-top:12px;color:var(--teal);font-weight:700;overflow-wrap:anywhere}
+.panel{background:var(--ink);color:#fff;border-radius:20px;padding:32px 24px}
+.panel p{color:#c5cee0;max-width:620px;margin-bottom:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+#contact p{margin-bottom:10px;overflow-wrap:anywhere}
+footer{background:var(--ink);color:#bdc6d8;padding:36px 0 90px;margin-top:64px}
+footer a{color:var(--mint)}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0}
+#nova-launcher{position:fixed;right:16px;bottom:16px;z-index:99;background:var(--teal);color:#fff;border:0;border-radius:50px;padding:13px 19px;font-weight:700;box-shadow:0 5px 20px #0004}
+#nova-chat{display:flex;flex-direction:column;position:fixed;right:16px;bottom:76px;z-index:99;width:min(360px,calc(100vw - 32px));height:470px;max-height:calc(100vh - 160px);background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 35px #0003}
+#nova-head{background:var(--ink);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+#nova-head small{display:block;color:var(--mint)}
+#nova-close{background:none;border:0;color:#fff;font-size:26px}
+#nova-messages{flex:1;min-height:60px;overflow-y:auto;padding:12px;background:var(--paper)}
+.nova-msg{padding:9px 12px;border-radius:12px;margin-bottom:9px;max-width:90%;width:fit-content;font-size:14px;overflow-wrap:anywhere}
+.nova-bot{background:#fff;border:1px solid var(--line)}
+.nova-user{background:var(--teal);color:#fff;margin-left:auto}
+#nova-quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px 0}
+#nova-quick button{border:1px solid var(--line);background:#fff;color:#182033;border-radius:20px;padding:5px 10px;font-size:12px}
+#nova-form{display:flex;gap:7px;padding:10px}
+#nova-input{flex:1;min-width:0;border:1px solid #cdd5e3;border-radius:9px;padding:9px;font-size:16px}
+@media(max-width:720px){
+#menu{display:block}
+nav{display:none;width:100%;flex-direction:column;gap:0;padding-bottom:12px}
+nav.open{display:flex}
+nav a{padding:10px 0}
+.hero{padding:40px 0 48px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">ToolNova.</div>
-<nav><a href="#tools">Tools</a><a href="#about">About</a></nav>
+<div class="wrap">
+<a class="logo" href="#top">ToolNova.</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main">
+<a href="#tools">Tools</a><a href="#pdf">PDF Workspace</a><a href="#assistant">FAQ Assistant</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+</div>
 </header>
 
-<section class="hero">
-<h1>Powerful Tools.<br><span>Absolutely Simple.</span></h1>
-<p>Discover free online tools that make your everyday work faster, easier and smarter.</p>
-<div class="search">
-<input id="search" placeholder="Search for a tool..." oninput="filterTools()">
-<button onclick="filterTools()">Search</button>
+<main id="top">
+<div class="hero">
+<div class="wrap">
+<h1>Free online tools for everyday work</h1>
+<p>Count words, clean up text, format JSON and estimate reading time, right in your browser.</p>
+<form class="search" id="searchForm" role="search">
+<input id="search" type="search" placeholder="Search tools, e.g. JSON" aria-label="Search tools" autocomplete="off">
+<button class="btn" type="submit">Search</button>
+</form>
+<div id="status" aria-live="polite"></div>
+<div class="picks" aria-label="Featured tools">
+<button type="button" data-tool="word">Word Counter</button>
+<button type="button" data-tool="json">JSON Formatter</button>
+<button type="button" data-tool="case">Case Converter</button>
 </div>
-<div class="stats">
-<span>✦ Easy to use</span><span>✦ Free tools</span><span>✦ Mobile friendly</span>
+</div>
+</div>
+
+<section class="wrap" aria-labelledby="popular-h">
+<h2 id="popular-h">Popular starting points</h2>
+<p class="lead">Handy picks for students, writers and developers.</p>
+<div class="grid">
+<div class="card"><span class="icon" aria-hidden="true">📝</span><h4>Word Counter</h4><p>Check the length of essays, posts and assignments.</p><button class="btn" type="button" data-tool="word">Count words</button></div>
+<div class="card"><span class="icon" aria-hidden="true">{ }</span><h4>JSON Formatter</h4><p>Make messy JSON readable and find errors.</p><button class="btn" type="button" data-tool="json">Format JSON</button></div>
+<div class="card"><span class="icon" aria-hidden="true">⏱️</span><h4>Reading Time</h4><p>Plan talks and articles before you share them.</p><button class="btn" type="button" data-tool="reading">Estimate time</button></div>
 </div>
 </section>
 
-<main class="container" id="tools">
-<div class="section-title">
-<h2>Explore Our Tools</h2>
-<p>Everything you need, in one place.</p>
-</div>
-<div class="categories">
-<button class="cat active" onclick="category('All',this)">All Tools</button>
-<button class="cat" onclick="category('Text',this)">Text</button>
-<button class="cat" onclick="category('Developer',this)">Developer</button>
-<button class="cat" onclick="category('Productivity',this)">Productivity</button>
-</div>
-
-<div class="grid" id="grid">
-<div class="card" data-category="Text" data-name="word counter">
-<div class="icon">📝</div><h3>Word Counter</h3>
-<p>Count words and characters instantly.</p>
-<button onclick="openTool('word')">Use Tool →</button></div>
-
-<div class="card" data-category="Text" data-name="case converter">
-<div class="icon">🔠</div><h3>Case Converter</h3>
-<p>Convert text to uppercase or lowercase.</p>
-<button onclick="openTool('case')">Use Tool →</button></div>
-
-<div class="card" data-category="Text" data-name="remove extra spaces">
-<div class="icon">✂️</div><h3>Remove Extra Spaces</h3>
-<p>Clean unnecessary spaces from text.</p>
-<button onclick="openTool('spaces')">Use Tool →</button></div>
-
-<div class="card" data-category="Developer" data-name="json formatter">
-<div class="icon">{" "}</div><h3>JSON Formatter</h3>
-<p>Format and validate JSON data.</p>
-<button onclick="openTool('json')">Use Tool →</button></div>
-
-<div class="card" data-category="Productivity" data-name="text to copy">
-<div class="icon">📋</div><h3>Text Copy Tool</h3>
-<p>Write and copy text easily.</p>
-<button onclick="openTool('copy')">Use Tool →</button></div>
-
-<div class="card" data-category="Productivity" data-name="reading time calculator">
-<div class="icon">⏱️</div><h3>Reading Time</h3>
-<p>Estimate how long your text takes to read.</p>
-<button onclick="openTool('reading')">Use Tool →</button></div>
+<section class="wrap" id="tools" aria-labelledby="tools-h">
+<h2 id="tools-h">All tools by category</h2>
+<p class="lead">Choose a category or use the search box above.</p>
+<div class="filters" id="filters">
+<button type="button" data-cat="all" aria-pressed="true">All</button>
+<button type="button" data-cat="pdf" aria-pressed="false">PDF</button>
+<button type="button" data-cat="image" aria-pressed="false">Image</button>
+<button type="button" data-cat="developer" aria-pressed="false">Developer</button>
+<button type="button" data-cat="text" aria-pressed="false">Text</button>
+<button type="button" data-cat="calc" aria-pressed="false">Calculators</button>
+<button type="button" data-cat="ai" aria-pressed="false">AI</button>
 </div>
 
-<div class="tool-box" id="toolBox">
-<h2 id="toolTitle">Online Tool</h2>
-<textarea id="toolInput" placeholder="Enter your text here..."></textarea>
+<div id="toolBox" hidden>
+<div class="toolhead"><h3 id="toolTitle">Online Tool</h3><button id="closeTool" type="button" aria-label="Close tool">×</button></div>
+<textarea id="toolInput" placeholder="Enter your text here..." aria-label="Tool input"></textarea>
 <div id="actions"></div>
-<div id="result"></div>
+<div id="result" aria-live="polite"></div>
 </div>
+
+<p id="empty" class="lead" hidden>No tools match your search. Try “text”, “JSON” or “time”.</p>
+
+<div class="group" data-group="text">
+<h3>Text Tools</h3>
+<div class="grid">
+<article class="card" data-name="word counter characters count text"><span class="icon" aria-hidden="true">📝</span><h4>Word Counter</h4><p>Count words and characters instantly.</p><button class="btn" type="button" data-tool="word">Use tool</button></article>
+<article class="card" data-name="case converter uppercase lowercase capital text"><span class="icon" aria-hidden="true">🔠</span><h4>Case Converter</h4><p>Convert text to uppercase or lowercase.</p><button class="btn" type="button" data-tool="case">Use tool</button></article>
+<article class="card" data-name="remove extra spaces clean whitespace text"><span class="icon" aria-hidden="true">✂️</span><h4>Remove Extra Spaces</h4><p>Clean unnecessary spaces and line breaks.</p><button class="btn" type="button" data-tool="spaces">Use tool</button></article>
+<article class="card" data-name="text copy tool to copy clipboard"><span class="icon" aria-hidden="true">📋</span><h4>Text Copy Tool</h4><p>Write and copy text easily.</p><button class="btn" type="button" data-tool="copy">Use tool</button></article>
+</div>
+</div>
+
+<div class="group" data-group="developer">
+<h3>Developer Tools</h3>
+<div class="grid">
+<article class="card" data-name="json formatter validator developer"><span class="icon" aria-hidden="true">{ }</span><h4>JSON Formatter</h4><p>Format and validate JSON data.</p><button class="btn" type="button" data-tool="json">Use tool</button></article>
+</div>
+</div>
+
+<div class="group" data-group="calc">
+<h3>Calculators</h3>
+<div class="grid">
+<article class="card" data-name="reading time calculator minutes"><span class="icon" aria-hidden="true">⏱️</span><h4>Reading Time Calculator</h4><p>Estimate how long your text takes to read.</p><button class="btn" type="button" data-tool="reading">Use tool</button></article>
+</div>
+</div>
+
+<div class="group" data-group="pdf">
+<h3>PDF Tools</h3>
+<div class="grid">
+<article class="card" data-name="pdf workspace documents"><span class="icon" aria-hidden="true">📄</span><h4>PDF Workspace</h4><p>Go to ToolNova’s dedicated PDF page.</p><a class="btn pdf-link" href="/pdf/">Open PDF Workspace</a></article>
+</div>
+</div>
+
+<div class="group" data-group="image">
+<h3>Image Tools</h3>
+<div class="grid">
+<article class="card soon" data-name="image resize compress photo"><span class="icon" aria-hidden="true">🖼️</span><h4>Image resize and compression</h4><p>Planned for a future update.</p><span class="tag">Coming soon</span></article>
+</div>
+</div>
+
+<div class="group" data-group="ai">
+<h3>AI Tools</h3>
+<div class="grid">
+<article class="card soon" data-name="ai artificial intelligence writing"><span class="icon" aria-hidden="true">✨</span><h4>AI-powered tools</h4><p>Not available yet. Nova is a basic FAQ helper, not an AI model.</p><span class="tag">Coming soon</span></article>
+</div>
+</div>
+</section>
+
+<section class="wrap" id="pdf">
+<div class="panel">
+<h2>PDF Workspace</h2>
+<p>PDF features have their own page, separate from the text tools.</p>
+<a class="btn pdf-link" href="/pdf/">Open PDF Workspace</a>
+</div>
+</section>
+
+<section class="wrap" id="assistant">
+<h2>Basic FAQ Assistant</h2>
+<p class="lead">Nova answers common questions about ToolNova with prepared replies. It isn’t a general AI chatbot.</p>
+<button class="btn" type="button" id="openNova">Ask Nova</button>
+</section>
+
+<section class="wrap two">
+<div id="about">
+<h2>About ToolNova</h2>
+<p>ToolNova is a growing collection of simple utilities for text, developer and study tasks. The six tools here are free to use, need no sign-up, and process what you type inside your browser.</p>
+</div>
+<div id="contact">
+<h2>Contact</h2>
+<p>Email: <a href="mailto:halih8989@gmail.com">halih8989@gmail.com</a></p>
+<p>Phone: <a href="tel:+923295470021">+92 329 5470021</a></p>
+<p><a class="btn" href="https://wa.me/923295470021" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+</div>
+</section>
 </main>
 
-<section class="container" id="about">
-<div class="section-title">
-<h2>Why ToolNova?</h2>
-<p>Simple, accessible and useful online utilities designed to save your time.</p>
-</div>
-</section>
-
 <footer>
-<div class="logo">ToolNova.</div>
+<div class="wrap">
+<a class="logo" href="#top">ToolNova.</a>
 <p>Making everyday digital tasks easier.</p>
-<p style="margin-top:15px">© 2026 ToolNova. All rights reserved.</p>
-<p style="margin-top:12px"><a href="#about">About</a><a href="mailto:hello@example.com">Contact</a></p>
+<div class="links">
+<a href="#about">About</a><a href="#contact">Contact</a><span>Privacy Policy (coming soon)</span><span>Terms of Service (coming soon)</span>
+</div>
+<p>© 2026 ToolNova. All rights reserved.</p>
+</div>
 </footer>
 
-<script>
-const box=document.getElementById('toolBox');
-const input=document.getElementById('toolInput');
-const actions=document.getElementById('actions');
-const result=document.getElementById('result');
-
-function openTool(type){
-box.style.display='block';
-input.value='';
-result.textContent='';
-box.scrollIntoView({behavior:'smooth'});
-const tools={
-word:['Word Counter',()=>{let t=input.value.trim();result.textContent='Words: '+(t?t.split(/\s+/).length:0)+' | Characters: '+input.value.length;}],
-case:['Case Converter',()=>{result.textContent='Choose a conversion below.';}],
-spaces:['Remove Extra Spaces',()=>{input.value=input.value.replace(/\s+/g,' ').trim();result.textContent='Extra spaces removed.';}],
-json:['JSON Formatter',()=>{try{input.value=JSON.stringify(JSON.parse(input.value),null,2);result.textContent='Valid JSON ✓';}catch(e){result.textContent='Invalid JSON: '+e.message;}}],
-copy:['Text Copy Tool',()=>{navigator.clipboard.writeText(input.value).then(()=>result.textContent='Copied successfully!').catch(()=>result.textContent='Copy not available in this browser.');}],
-reading:['Reading Time Calculator',()=>{let n=input.value.trim()?input.value.trim().split(/\s+/).length:0;result.textContent='Estimated reading time: '+Math.ceil(n/200)+' minute(s).';}]
-};
-document.getElementById('toolTitle').textContent=tools[type][0];
-let btn=document.createElement('button');
-btn.textContent=type==='case'?'Convert to UPPERCASE':'Run Tool';
-btn.onclick=()=>{if(type==='case'){input.value=input.value.toUpperCase();result.textContent='Converted successfully!';}else tools[type][1]();};
-actions.innerHTML='';
-actions.appendChild(btn);
-if(type==='case'){
-let lower=document.createElement('button');
-lower.textContent='Convert to lowercase';
-lower.onclick=()=>{input.value=input.value.toLowerCase();result.textContent='Converted successfully!';};
-actions.appendChild(lower);
-}
-if(type==='word')input.oninput=tools.word[1];
-else input.oninput=null;
-}
-
-function category(cat,button){
-document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
-document.querySelectorAll('.card').forEach(card=>{
-card.style.display=cat==='All'||card.dataset.category===cat?'block':'none';
-});
-}
-
-function filterTools(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.card').forEach(card=>{
-card.style.display=card.dataset.name.includes(q)?'block':'none';
-});
-document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));
-}
-</script>
-  
-<style>
-#nova-launcher{
- position:fixed;right:20px;bottom:20px;z-index:9999;
- background:#087e70;color:white;border:0;border-radius:50px;
- padding:14px 20px;font-weight:bold;cursor:pointer;
- box-shadow:0 5px 20px #0002
-}
-#nova-chat{
- display:none;position:fixed;right:20px;bottom:82px;
- width:min(350px,calc(100vw - 30px));height:440px;
- max-height:70vh;background:white;z-index:9999;
- border:1px solid #e3e8ef;border-radius:15px;
- box-shadow:0 8px 35px #0002;overflow:hidden;
- font-family:Arial,sans-serif
-}
-#nova-head{
- background:#0b1020;color:white;padding:16px;
- display:flex;justify-content:space-between;align-items:center
-}
-#nova-head small{color:#76e4c2;display:block;margin-top:3px}
-#nova-close{background:none;color:white;border:0;font-size:22px;cursor:pointer}
-#nova-messages{
- height:290px;overflow-y:auto;padding:13px;
- background:#f7f8fc
-}
-.nova-msg{
- padding:10px 12px;border-radius:12px;margin-bottom:10px;
- max-width:90%;font-size:13px;line-height:1.5;
- overflow-wrap:anywhere
-}
-.nova-bot{background:white;color:#182033;border:1px solid #e8ebf2}
-.nova-user{background:#087e70;color:white;margin-left:auto}
-#nova-quick{padding:5px 10px;display:flex;gap:6px;flex-wrap:wrap}
-#nova-quick button{
- border:1px solid #dce2ec;background:white;border-radius:15px;
- padding:6px 9px;font-size:11px;cursor:pointer
-}
-#nova-form{display:flex;padding:10px;gap:7px;border-top:1px solid #eee}
-#nova-input{
- min-width:0;flex:1;border:1px solid #dce2ec;
- border-radius:8px;padding:10px;outline:none
-}
-#nova-send{
- background:#087e70;color:white;border:0;border-radius:8px;
- padding:10px 14px;cursor:pointer
-}
-</style>
-
-<button id="nova-launcher" type="button">💬 Ask Nova</button>
-
-<div id="nova-chat">
- <div id="nova-head">
-  <div><strong>✦ Nova Assistant</strong>
-   <small>ToolNova Help Assistant</small>
-  </div>
-  <button id="nova-close" type="button">×</button>
- </div>
-
- <div id="nova-messages">
-  <div class="nova-msg nova-bot">
-   Hello! 👋 I'm Nova. Ask me about ToolNova's tools and services. How can I help?
-  </div>
- </div>
-
- <div id="nova-quick">
-  <button type="button" data-q="What tools are available?">Available tools</button>
-  <button type="button" data-q="How do I use JSON Formatter?">JSON help</button>
-  <button type="button" data-q="What is ToolNova?">About ToolNova</button>
- </div>
-
- <form id="nova-form">
-  <input id="nova-input" placeholder="Ask something..." autocomplete="off" required>
-  <button id="nova-send" type="submit">Send</button>
- </form>
+<button id="nova-launcher" type="button" aria-controls="nova-chat">💬 Ask Nova</button>
+<div id="nova-chat" role="dialog" aria-label="Nova FAQ Assistant" hidden>
+<div id="nova-head"><div><strong>Nova Assistant</strong><small>Basic FAQ help</small></div><button id="nova-close" type="button" aria-label="Close chat">×</button></div>
+<div id="nova-messages" aria-live="polite"><div class="nova-msg nova-bot">Hello! 👋 I’m Nova. Ask me about ToolNova’s tools and services.</div></div>
+<div id="nova-quick">
+<button type="button" data-q="What tools are available?">Available tools</button>
+<button type="button" data-q="How do I use JSON Formatter?">JSON help</button>
+<button type="button" data-q="What is ToolNova?">About ToolNova</button>
+</div>
+<form id="nova-form"><input id="nova-input" placeholder="Ask something..." aria-label="Your question" autocomplete="off" required><button class="btn" type="submit">Send</button></form>
 </div>
 
 <script>
-(function(){
- const launcher=document.getElementById('nova-launcher');
- const chat=document.getElementById('nova-chat');
- const close=document.getElementById('nova-close');
- const messages=document.getElementById('nova-messages');
- const form=document.getElementById('nova-form');
- const field=document.getElementById('nova-input');
+const $ = id => document.getElementById(id);
+const all = s => document.querySelectorAll(s);
+const box = $('toolBox'), input = $('toolInput'), actions = $('actions'), result = $('result');
+const words = () => input.value.trim() ? input.value.trim().split(/\s+/).length : 0;
+const show = text => result.textContent = text;
+const convert = method => { input.value = input.value[method](); show('Converted successfully!'); };
 
- launcher.onclick=()=>chat.style.display='block';
- close.onclick=()=>chat.style.display='none';
+const countWords = () => show('Words: ' + words() + ' | Characters: ' + input.value.length);
+const tools = {
+  word: ['Word Counter', [['Run Tool', countWords]]],
+  case: ['Case Converter', [['Convert to UPPERCASE', () => convert('toUpperCase')], ['Convert to lowercase', () => convert('toLowerCase')]]],
+  spaces: ['Remove Extra Spaces', [['Run Tool', () => { input.value = input.value.replace(/\s+/g, ' ').trim(); show('Extra spaces removed.'); }]]],
+  json: ['JSON Formatter', [['Run Tool', () => {
+    try { input.value = JSON.stringify(JSON.parse(input.value), null, 2); show('Valid JSON ✓'); }
+    catch (e) { show('Invalid JSON: ' + e.message); }
+  }]]],
+  copy: ['Text Copy Tool', [['Copy Text', () => {
+    const fail = () => show('Copy not available in this browser.');
+    if (!navigator.clipboard) return fail();
+    navigator.clipboard.writeText(input.value).then(() => show('Copied successfully!')).catch(fail);
+  }]]],
+  reading: ['Reading Time Calculator', [['Run Tool', () => show('Estimated reading time: ' + Math.ceil(words() / 200) + ' minute(s).')]]]
+};
 
- function addMessage(text,type){
-  const div=document.createElement('div');
-  div.className='nova-msg '+(type==='user'?'nova-user':'nova-bot');
-  div.textContent=text;
-  messages.appendChild(div);
-  messages.scrollTop=messages.scrollHeight;
- }
+function openTool(type) {
+  const [title, buttons] = tools[type];
+  $('toolTitle').textContent = title;
+  input.value = '';
+  show('');
+  actions.innerHTML = '';
+  buttons.forEach(([label, run]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn';
+    b.textContent = label;
+    b.onclick = run;
+    actions.appendChild(b);
+  });
+  input.oninput = type === 'word' ? countWords : null;
+  box.hidden = false;
+  box.scrollIntoView({ block: 'start' });
+}
+all('[data-tool]').forEach(b => b.onclick = () => openTool(b.dataset.tool));
+$('closeTool').onclick = () => box.hidden = true;
 
- function getAnswer(question){
-  const q=question.toLowerCase();
-
-  if(/hello|hi|hey|salam|assalam/.test(q))
-   return 'Hello! Welcome to ToolNova. What would you like help with?';
-
-  if(/what tools|available tools|tools list|services/.test(q))
-   return 'Currently available: Word Counter, Case Converter, Remove Extra Spaces, JSON Formatter, Text Copy Tool and Reading Time Calculator.';
-
-  if(/word counter|count words/.test(q))
-   return 'Open Word Counter from the Tools section, enter your text and see the word and character count.';
-
-  if(/case converter|uppercase|lowercase/.test(q))
-   return 'Open Case Converter, enter your text and choose uppercase or lowercase.';
-
-  if(/extra spaces|remove spaces/.test(q))
-   return 'Open Remove Extra Spaces, paste your text and click Run Tool to clean unnecessary spaces.';
-
-  if(/json/.test(q))
-   return 'Open JSON Formatter, paste your JSON and click Run Tool. Nova Basic can guide you, while the formatter validates and formats the JSON.';
-
-  if(/copy text|text copy/.test(q))
-   return 'Open Text Copy Tool, enter your text and click Run Tool to copy it.';
-
-  if(/reading time|read time/.test(q))
-   return 'Open Reading Time, paste your text and click Run Tool. It estimates reading time at 200 words per minute.';
-
-  if(/pdf/.test(q))
-   return 'PDF Viewer, PDF annotation Editor, Compressor and page management are planned for ToolNova. They are not available yet.';
-
-  if(/image/.test(q))
-   return 'Image tools such as resizing and compression are planned for a future ToolNova update.';
-
-  if(/toolnova|about|who are you/.test(q))
-   return 'ToolNova is a project offering simple online utilities for text, productivity and developer tasks. We are expanding our tools step by step.';
-
-  if(/free|price|cost/.test(q))
-   return 'The current ToolNova tools are free to use. Future premium features, if introduced, will be clearly identified.';
-
-  if(/contact|email|support/.test(q))
-   return 'For support, please use the Contact option on the ToolNova website. The contact email still needs to be configured by the website owner.';
-
-  return 'I am currently ToolNova’s basic help assistant. I can answer questions about the available tools and services, but I am not connected to a general AI model yet. That will be a later upgrade.';
- }
-
- function sendMessage(text){
-  const q=text.trim();
-  if(!q)return;
-  addMessage(q,'user');
-  field.value='';
-  setTimeout(()=>addMessage(getAnswer(q),'bot'),250);
- }
-
- form.addEventListener('submit',function(e){
+let currentCat = 'all';
+function filterTools() {
+  const q = $('search').value.trim().toLowerCase();
+  let total = 0;
+  all('.group').forEach(group => {
+    const inCat = currentCat === 'all' || group.dataset.group === currentCat;
+    let visible = 0;
+    group.querySelectorAll('.card').forEach(card => {
+      const match = inCat && (card.dataset.name + ' ' + card.textContent).toLowerCase().includes(q);
+      card.hidden = !match;
+      if (match) visible++;
+    });
+    group.hidden = !visible;
+    total += visible;
+  });
+  $('empty').hidden = total > 0;
+  $('status').textContent = q ? total + ' result(s). Tap Search to view.' : '';
+}
+function setCat(cat) {
+  currentCat = cat;
+  all('#filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
+  filterTools();
+}
+all('#filters button').forEach(b => b.onclick = () => setCat(b.dataset.cat));
+$('search').addEventListener('input', () => setCat('all'));
+$('searchForm').onsubmit = e => {
   e.preventDefault();
-  sendMessage(field.value);
- });
+  setCat('all');
+  $('search').blur();
+  $('tools').scrollIntoView();
+};
 
- document.querySelectorAll('#nova-quick button').forEach(button=>{
-  button.addEventListener('click',()=>sendMessage(button.dataset.q));
- });
-})();
+const menu = $('menu'), nav = $('nav');
+menu.onclick = () => menu.setAttribute('aria-expanded', nav.classList.toggle('open'));
+nav.onclick = e => {
+  if (e.target.tagName === 'A') { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }
+};
+
+// If /pdf/ is not deployed, label it honestly instead of leaving a broken link
+let pdfReady = true;
+fetch('/pdf/', { method: 'HEAD' }).then(r => {
+  if (r.status !== 404) return;
+  pdfReady = false;
+  all('.pdf-link').forEach(a => { a.removeAttribute('href'); a.textContent = 'PDF Workspace coming soon'; });
+}).catch(() => {});
+
+const chat = $('nova-chat'), messages = $('nova-messages'), field = $('nova-input');
+const openChat = () => chat.hidden = false;
+$('nova-launcher').onclick = openChat;
+$('openNova').onclick = openChat;
+$('nova-close').onclick = () => chat.hidden = true;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') chat.hidden = true; });
+
+function addMessage(text, type) {
+  const div = document.createElement('div');
+  div.className = 'nova-msg nova-' + type;
+  div.textContent = text;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+function getAnswer(question) {
+  const q = question.toLowerCase();
+  if (/\b(hello|hi|hey|salam|assalam\w*)\b/.test(q)) return 'Hello! Welcome to ToolNova. What would you like help with?';
+  if (/what tools|which tools|available tools|tools list|services/.test(q)) return 'Currently available: Word Counter, Case Converter, Remove Extra Spaces, JSON Formatter, Text Copy Tool and Reading Time Calculator.';
+  if (/word counter|count words/.test(q)) return 'Open Word Counter, type or paste your text, and see the word and character count.';
+  if (/case converter|uppercase|lowercase/.test(q)) return 'Open Case Converter, enter your text and choose uppercase or lowercase.';
+  if (/extra spaces|remove spaces/.test(q)) return 'Open Remove Extra Spaces, paste your text and tap Run Tool.';
+  if (/json/.test(q)) return 'Open JSON Formatter, paste your JSON and tap Run Tool to validate and format it.';
+  if (/copy/.test(q)) return 'Open Text Copy Tool, enter your text and tap Copy Text.';
+  if (/reading time|read time/.test(q)) return 'Open Reading Time Calculator, paste your text and tap Run Tool. It assumes 200 words per minute.';
+  if (/pdf/.test(q)) return pdfReady ? 'Use the PDF Workspace link on this page to see the PDF features.' : 'The PDF Workspace is coming soon.';
+  if (/image/.test(q)) return 'Image tools such as resizing and compression are planned for a future update.';
+  if (/contact|email|support|phone|whatsapp/.test(q)) return 'Email halih8989@gmail.com, or call or WhatsApp +92 329 5470021.';
+  if (/toolnova|about|who are you/.test(q)) return 'ToolNova offers simple online utilities for text, developer and productivity tasks. More tools are being added step by step.';
+  if (/free|price|cost/.test(q)) return 'The current ToolNova tools are free to use.';
+  return 'I’m a basic FAQ assistant, so I can only answer questions about ToolNova’s tools and services.';
+}
+function sendMessage(text) {
+  const q = text.trim();
+  if (!q) return;
+  addMessage(q, 'user');
+  field.value = '';
+  setTimeout(() => addMessage(getAnswer(q), 'bot'), 250);
+}
+$('nova-form').onsubmit = e => { e.preventDefault(); sendMessage(field.value); };
+all('#nova-quick button').forEach(b => b.onclick = () => sendMessage(b.dataset.q));
 </script>
 </body>
 </html>
