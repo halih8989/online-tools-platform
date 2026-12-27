@@ -1,1 +1,811 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10192d">
+<meta name="description" content="Free online PDF editor by ToolNova. View, draw, highlight, add text and signatures to PDF files.">
+<title>PDF Workspace | ToolNova</title>
+
+<style>
+:root{
+  --navy:#10192d;
+  --green:#12a68b;
+  --green-dark:#087e70;
+  --bg:#f3f6fa;
+  --muted:#697586;
+  --border:#e3e9f0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:#172235;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.logo{
+  color:#75e4c5;
+  font-size:23px;
+  font-weight:800;
+  text-decoration:none;
+}
+header a:last-child{
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+}
+main{
+  max-width:1150px;
+  margin:30px auto;
+  padding:0 16px;
+}
+.hero{text-align:center;margin-bottom:25px}
+.hero h1{font-size:30px;margin:0 0 9px}
+.hero p{color:var(--muted);margin:0;line-height:1.6}
+.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:18px;
+  margin-bottom:17px;
+  box-shadow:0 4px 18px rgba(20,35,60,.035);
+}
+.upload{
+  border:2px dashed #b8d8d0;
+  background:#f7fcfa;
+  border-radius:12px;
+  padding:28px 15px;
+  text-align:center;
+}
+.upload strong{font-size:16px}
+.upload p{font-size:13px;color:var(--muted)}
+input[type=file]{max-width:100%;margin-top:12px}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:9px;
+}
+button,select,input[type=text]{
+  font:inherit;
+  border-radius:8px;
+}
+button{
+  border:0;
+  background:var(--green-dark);
+  color:white;
+  padding:11px 14px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+}
+button.secondary{
+  background:#e8f5f1;
+  color:#087e70;
+}
+button.dark{
+  background:#172235;
+  color:white;
+}
+button:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+select,input[type=text]{
+  border:1px solid #dce3ec;
+  background:#f8fafc;
+  color:#172235;
+  padding:10px;
+  font-size:13px;
+}
+.status{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:12px 0 0;
+}
+#pageInfo{font-weight:600}
+.filename{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  margin-top:15px;
+}
+.filename label{font-size:13px;font-weight:bold}
+.filename input{flex:1;min-width:160px}
+#viewer{
+  overflow:auto;
+  background:#e9edf4;
+  border-radius:11px;
+  min-height:230px;
+  padding:18px;
+  text-align:center;
+}
+#empty{
+  color:var(--muted);
+  padding:65px 10px;
+  line-height:1.7;
+}
+#pageWrap{
+  position:relative;
+  display:inline-block;
+  max-width:none;
+  line-height:0;
+  background:white;
+  box-shadow:0 3px 18px #0002;
+}
+#pdfCanvas{display:block}
+#annotationCanvas{
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  touch-action:none;
+}
+.tip{
+  background:#f0f8f6;
+  border:1px solid #d5eee6;
+  padding:13px;
+  border-radius:10px;
+  color:#315e55;
+  font-size:13px;
+  line-height:1.6;
+}
+.tools-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.tool-card{
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:15px;
+  background:#fff;
+}
+.tool-card .symbol{font-size:23px}
+.tool-card h3{font-size:14px;margin:9px 0 5px}
+.tool-card p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+.coming{font-size:11px;color:#8a6a21;margin-top:9px;display:block}
+footer{
+  text-align:center;
+  padding:25px 12px;
+  color:var(--muted);
+  font-size:12px;
+}
+@media(max-width:650px){
+  header{padding:14px 16px}
+  .logo{font-size:21px}
+  header a:last-child{font-size:12px}
+  main{margin:22px auto;padding:0 11px}
+  .hero h1{font-size:25px}
+  .panel{padding:13px}
+  .tools-grid{grid-template-columns:repeat(2,1fr)}
+  button{padding:10px 11px;font-size:12px}
+  select{max-width:100%;font-size:12px}
+  #viewer{padding:9px;min-height:190px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <a class="logo" href="/">ToolNova.</a>
+  <a href="/">← Back to Home</a>
+</header>
+
+<main>
+<section class="hero">
+  <h1>PDF Workspace</h1>
+  <p>View, annotate and manage your PDF documents in one place.</p>
+</section>
+
+<section class="panel">
+  <div class="upload">
+    <strong>Select a PDF from your device</strong>
+    <p>Your document is processed locally in your browser.</p>
+    <input id="fileInput" type="file" accept=".pdf,application/pdf">
+    <div class="status" id="status" aria-live="polite">No PDF selected yet.</div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="toolbar">
+    <button class="dark" id="prev" disabled>← Previous</button>
+    <button class="dark" id="next" disabled>Next →</button>
+
+    <select id="tool" aria-label="Choose annotation tool" disabled>
+      <option value="none">View Only</option>
+      <option value="draw">Draw</option>
+      <option value="highlight">Highlight</option>
+      <option value="text">Add Text</option>
+      <option value="signature">Signature</option>
+    </select>
+
+    <button class="secondary" id="zoomOut" disabled>− Zoom</button>
+    <button class="secondary" id="zoomIn" disabled>+ Zoom</button>
+    <button id="save" disabled>Download PDF</button>
+  </div>
+
+  <p class="status" id="pageInfo">No PDF loaded</p>
+
+  <div class="filename">
+    <label for="fileName">Download filename</label>
+    <input id="fileName" type="text" value="ToolNova-Edited" maxlength="100">
+  </div>
+</section>
+
+<section class="panel">
+  <div id="viewer">
+    <div id="empty">
+      <div style="font-size:42px">📄</div>
+      <strong>Your PDF preview will appear here.</strong>
+      <p>Select a PDF file to get started.</p>
+    </div>
+    <div id="pageWrap" hidden>
+      <canvas id="pdfCanvas"></canvas>
+      <canvas id="annotationCanvas"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <strong>How to use the PDF Editor</strong>
+  <p class="status">
+    1. Select a PDF file from your device.<br>
+    2. Navigate between pages using Previous and Next.<br>
+    3. Choose Draw, Highlight, Text or Signature.<br>
+    4. Change the download filename if needed.<br>
+    5. Select Download PDF to save your document.
+  </p>
+  <div class="tip">
+    <strong>Privacy:</strong> Your selected PDF is processed in your browser. This page does not upload your document to a ToolNova server.
+  </div>
+  <p class="status">
+    Note: This editor adds annotations over the document. It does not directly rewrite existing PDF text. Annotations are saved as part of the PDF page.
+  </p>
+</section>
+
+<section class="panel">
+  <strong>More PDF Tools</strong>
+  <p class="status">Additional PDF utilities will be added and tested here.</p>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="symbol">📑</div>
+      <h3>Merge PDF</h3>
+      <p>Combine multiple PDF documents into one file.</p>
+      <span class="coming">Coming soon</span>
+    </div>
+    <div class="tool-card">
+      <div class="symbol">✂️</div>
+      <h3>Split PDF</h3>
+      <p>Extract selected pages into a new PDF.</p>
+      <span class="coming">Coming soon</span>
+    </div>
+    <div class="tool-card">
+      <div class="symbol">🔄</div>
+      <h3>Rotate PDF</h3>
+      <p>Rotate pages to the correct orientation.</p>
+      <span class="coming">Coming soon</span>
+    </div>
+    <div class="tool-card">
+      <div class="symbol">📝</div>
+      <h3>PDF to Word</h3>
+      <p>Convert text-based PDFs into Word documents.</p>
+      <span class="coming">Coming soon</span>
+    </div>
+    <div class="tool-card">
+      <div class="symbol">📦</div>
+      <h3>PDF Compressor</h3>
+      <p>Reduce PDF file size with quality controls.</p>
+      <span class="coming">Coming soon</span>
+    </div>
+    <div class="tool-card">
+      <div class="symbol">📃</div>
+      <h3>Extract Pages</h3>
+      <p>Save selected pages as a separate PDF.</p>
+      <span class="coming">Coming soon</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 ToolNova. Making digital tasks easier.</footer>
+
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+<script type="module">
+import * as pdfjsLib from
+'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.mjs';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.mjs';
+
+const $ = id => document.getElementById(id);
+
+const fileInput = $('fileInput');
+const status = $('status');
+const pageInfo = $('pageInfo');
+const viewer = $('viewer');
+const empty = $('empty');
+const pageWrap = $('pageWrap');
+const pdfCanvas = $('pdfCanvas');
+const annotationCanvas = $('annotationCanvas');
+const pdfCtx = pdfCanvas.getContext('2d');
+const annCtx = annotationCanvas.getContext('2d');
+
+const prev = $('prev');
+const next = $('next');
+const zoomIn = $('zoomIn');
+const zoomOut = $('zoomOut');
+const save = $('save');
+const tool = $('tool');
+const fileName = $('fileName');
+
+let pdf = null;
+let loadingTask = null;
+let originalBytes = null;
+let currentPage = 1;
+let totalPages = 0;
+let zoom = 1;
+let renderTask = null;
+let renderVersion = 0;
+
+let annotations = new Map();
+let activeStroke = null;
+let activeHighlight = null;
+let pointerDown = false;
+
+function setStatus(message){
+  status.textContent = message;
+}
+
+function getPageAnnotations(pageNumber){
+  if(!annotations.has(pageNumber)){
+    annotations.set(pageNumber, []);
+  }
+  return annotations.get(pageNumber);
+}
+
+function getPoint(event){
+  const rect = annotationCanvas.getBoundingClientRect();
+  return {
+    x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)),
+    y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height))
+  };
+}
+
+function drawOverlay(){
+  const width = annotationCanvas.width;
+  const height = annotationCanvas.height;
+
+  annCtx.clearRect(0,0,width,height);
+
+  const items = getPageAnnotations(currentPage);
+
+  for(const item of items){
+    if(item.type === 'stroke'){
+      drawStroke(item, width, height);
+    }
+    if(item.type === 'highlight'){
+      annCtx.fillStyle = 'rgba(255,220,0,.36)';
+      annCtx.fillRect(
+        item.x * width,
+        item.y * height,
+        item.w * width,
+        item.h * height
+      );
+    }
+    if(item.type === 'text'){
+      annCtx.fillStyle = '#163b9a';
+      annCtx.font = '20px Arial';
+      annCtx.fillText(item.value, item.x * width, item.y * height);
+    }
+  }
+
+  if(activeStroke){
+    drawStroke(activeStroke, width, height);
+  }
+
+  if(activeHighlight){
+    annCtx.fillStyle = 'rgba(255,220,0,.36)';
+    annCtx.fillRect(
+      activeHighlight.x * width,
+      activeHighlight.y * height,
+      activeHighlight.w * width,
+      activeHighlight.h * height
+    );
+  }
+}
+
+function drawStroke(item,width,height){
+  if(!item.points || item.points.length < 2)return;
+
+  annCtx.beginPath();
+  annCtx.lineCap = 'round';
+  annCtx.lineJoin = 'round';
+  annCtx.strokeStyle = item.color || '#e11d48';
+  annCtx.lineWidth = item.width || 3;
+
+  annCtx.moveTo(
+    item.points[0].x * width,
+    item.points[0].y * height
+  );
+
+  for(let i=1;i<item.points.length;i++){
+    annCtx.lineTo(
+      item.points[i].x * width,
+      item.points[i].y * height
+    );
+  }
+  annCtx.stroke();
+}
+
+async function openPDF(file){
+  if(!file)return;
+
+  const isPdf = file.type === 'application/pdf' ||
+                file.name.toLowerCase().endsWith('.pdf');
+
+  if(!isPdf){
+    setStatus('Please select a PDF file.');
+    return;
+  }
+
+  try{
+    setStatus('Reading your PDF...');
+    save.disabled = true;
+    tool.disabled = true;
+
+    if(loadingTask){
+      try{await loadingTask.destroy()}catch(e){}
+      loadingTask = null;
+    }
+
+    if(pdf){
+      try{await pdf.destroy()}catch(e){}
+      pdf = null;
+    }
+
+    if(renderTask){
+      try{renderTask.cancel()}catch(e){}
+      renderTask = null;
+    }
+
+    originalBytes = await file.arrayBuffer();
+
+    const data = new Uint8Array(originalBytes.slice(0));
+
+    loadingTask = pdfjsLib.getDocument({
+      data,
+      maxImageSize: 4096 * 4096
+    });
+
+    pdf = await loadingTask.promise;
+
+    totalPages = pdf.numPages;
+    currentPage = 1;
+    zoom = 1;
+    annotations.clear();
+
+    fileName.value =
+      file.name.replace(/\.pdf$/i,'').slice(0,100) + '-Edited';
+
+    empty.hidden = true;
+    pageWrap.hidden = false;
+
+    tool.disabled = false;
+    save.disabled = false;
+    zoomIn.disabled = false;
+    zoomOut.disabled = false;
+    prev.disabled = false;
+    next.disabled = false;
+
+    await renderPage();
+    setStatus('PDF loaded successfully. Your document stays in your browser.');
+  }catch(error){
+    console.error(error);
+    setStatus('Could not open this PDF. It may be damaged or password protected.');
+    pageWrap.hidden = true;
+    empty.hidden = false;
+  }
+}
+
+async function renderPage(){
+  if(!pdf)return;
+
+  const thisRender = ++renderVersion;
+
+  if(renderTask){
+    try{renderTask.cancel()}catch(e){}
+    renderTask = null;
+  }
+
+  try{
+    setStatus('Rendering page...');
+
+    const page = await pdf.getPage(currentPage);
+
+    if(thisRender !== renderVersion)return;
+
+    const base = page.getViewport({scale:1});
+    const availableWidth = Math.max(240, viewer.clientWidth - 38);
+    const fitScale = Math.min(1.25, availableWidth / base.width);
+    const scale = Math.max(.35, fitScale * zoom);
+
+    const viewport = page.getViewport({scale});
+
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+
+    pdfCanvas.width = Math.ceil(viewport.width * pixelRatio);
+    pdfCanvas.height = Math.ceil(viewport.height * pixelRatio);
+    pdfCanvas.style.width = Math.ceil(viewport.width) + 'px';
+    pdfCanvas.style.height = Math.ceil(viewport.height) + 'px';
+
+    annotationCanvas.width = pdfCanvas.width;
+    annotationCanvas.height = pdfCanvas.height;
+    annotationCanvas.style.width = pdfCanvas.style.width;
+    annotationCanvas.style.height = pdfCanvas.style.height;
+
+    pdfCtx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+
+    renderTask = page.render({
+      canvasContext: pdfCtx,
+      viewport
+    });
+
+    await renderTask.promise;
+
+    if(thisRender !== renderVersion)return;
+
+    drawOverlay();
+
+    pageInfo.textContent = 'Page ' + currentPage + ' of ' + totalPages;
+    prev.disabled = currentPage <= 1;
+    next.disabled = currentPage >= totalPages;
+    setStatus('Page ready.');
+  }catch(error){
+    if(error && error.name === 'RenderingCancelledException')return;
+    console.error(error);
+    setStatus('Unable to render this page.');
+  }
+}
+
+fileInput.addEventListener('change', event => {
+  openPDF(event.target.files[0]);
+});
+
+prev.addEventListener('click',async()=>{
+  if(!pdf || currentPage <= 1)return;
+  currentPage--;
+  await renderPage();
+});
+
+next.addEventListener('click',async()=>{
+  if(!pdf || currentPage >= totalPages)return;
+  currentPage++;
+  await renderPage();
+});
+
+zoomIn.addEventListener('click',async()=>{
+  if(!pdf)return;
+  zoom = Math.min(2.5, zoom + .2);
+  await renderPage();
+});
+
+zoomOut.addEventListener('click',async()=>{
+  if(!pdf)return;
+  zoom = Math.max(.5, zoom - .2);
+  await renderPage();
+});
+
+annotationCanvas.addEventListener('pointerdown',event=>{
+  if(!pdf || tool.value === 'none')return;
+
+  const point = getPoint(event);
+
+  if(tool.value === 'text'){
+    const value = prompt('Enter the text to add:');
+    if(!value)return;
+
+    getPageAnnotations(currentPage).push({
+      type:'text',
+      value:value.slice(0,300),
+      x:point.x,
+      y:point.y
+    });
+
+    drawOverlay();
+    return;
+  }
+
+  pointerDown = true;
+  annotationCanvas.setPointerCapture(event.pointerId);
+
+  if(tool.value === 'highlight'){
+    activeHighlight = {
+      type:'highlight',
+      startX:point.x,
+      startY:point.y,
+      x:point.x,
+      y:point.y,
+      w:0,
+      h:0
+    };
+  }else{
+    activeStroke = {
+      type:'stroke',
+      color:tool.value === 'signature' ? '#163b9a' : '#e11d48',
+      width:tool.value === 'signature' ? 2.5 : 3,
+      points:[point]
+    };
+  }
+});
+
+annotationCanvas.addEventListener('pointermove',event=>{
+  if(!pointerDown)return;
+
+  const point = getPoint(event);
+
+  if(activeHighlight){
+    activeHighlight.x = Math.min(activeHighlight.startX,point.x);
+    activeHighlight.y = Math.min(activeHighlight.startY,point.y);
+    activeHighlight.w = Math.abs(activeHighlight.startX-point.x);
+    activeHighlight.h = Math.abs(activeHighlight.startY-point.y);
+  }
+
+  if(activeStroke){
+    activeStroke.points.push(point);
+  }
+
+  drawOverlay();
+});
+
+function finishPointer(){
+  if(!pointerDown)return;
+  pointerDown = false;
+
+  if(activeStroke){
+    if(activeStroke.points.length > 1){
+      getPageAnnotations(currentPage).push(activeStroke);
+    }
+    activeStroke = null;
+  }
+
+  if(activeHighlight){
+    if(activeHighlight.w > .002 && activeHighlight.h > .002){
+      getPageAnnotations(currentPage).push({
+        type:'highlight',
+        x:activeHighlight.x,
+        y:activeHighlight.y,
+        w:activeHighlight.w,
+        h:activeHighlight.h
+      });
+    }
+    activeHighlight = null;
+  }
+
+  drawOverlay();
+}
+
+annotationCanvas.addEventListener('pointerup',finishPointer);
+annotationCanvas.addEventListener('pointercancel',finishPointer);
+annotationCanvas.addEventListener('lostpointercapture',finishPointer);
+
+async function exportPDF(){
+  if(!originalBytes || !pdf)return;
+
+  try{
+    save.disabled = true;
+    setStatus('Preparing your edited PDF...');
+
+    const {PDFDocument,StandardFonts,rgb} = PDFLib;
+    const output = await PDFDocument.load(originalBytes.slice(0));
+    const font = await output.embedFont(StandardFonts.Helvetica);
+
+    for(const [pageNumber,items] of annotations.entries()){
+      const page = output.getPage(pageNumber-1);
+      const pageWidth = page.getWidth();
+      const pageHeight = page.getHeight();
+
+      for(const item of items){
+        if(item.type === 'stroke'){
+          const points = item.points || [];
+
+          for(let i=1;i<points.length;i++){
+            const p1 = points[i-1];
+            const p2 = points[i];
+
+            page.drawLine({
+              start:{
+                x:p1.x * pageWidth,
+                y:(1-p1.y) * pageHeight
+              },
+              end:{
+                x:p2.x * pageWidth,
+                y:(1-p2.y) * pageHeight
+              },
+              thickness:item.width || 2.5,
+              color:item.color === '#163b9a'
+                ? rgb(.09,.23,.60)
+                : rgb(.88,.11,.28)
+            });
+          }
+        }
+
+        if(item.type === 'highlight'){
+          page.drawRectangle({
+            x:item.x * pageWidth,
+            y:(1-item.y-item.h) * pageHeight,
+            width:item.w * pageWidth,
+            height:item.h * pageHeight,
+            color:rgb(1,.86,0),
+            opacity:.30,
+            borderWidth:0
+          });
+        }
+
+        if(item.type === 'text'){
+          page.drawText(item.value,{
+            x:item.x * pageWidth,
+            y:(1-item.y) * pageHeight,
+            size:16,
+            font,
+            color:rgb(.09,.23,.60),
+            maxWidth:pageWidth - item.x * pageWidth - 10
+          });
+        }
+      }
+    }
+
+    const bytes = await output.save();
+    const blob = new Blob([bytes],{type:'application/pdf'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    let name = fileName.value.trim()
+      .replace(/\.pdf$/i,'')
+      .replace(/[\\/:*?"<>|]/g,'-')
+      .slice(0,100);
+
+    if(!name)name = 'ToolNova-Edited';
+
+    link.href = url;
+    link.download = name + '.pdf';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+
+    setStatus('Your edited PDF is ready for download.');
+  }catch(error){
+    console.error(error);
+    setStatus('Could not save this PDF. Please try another file.');
+  }finally{
+    save.disabled = false;
+  }
+}
+
+save.addEventListener('click',exportPDF);
+
+let resizeTimer;
+window.addEventListener('resize',()=>{
+  if(!pdf)return;
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(()=>renderPage(),250);
+});
+</script>
+</body>
+</html>
