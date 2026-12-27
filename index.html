@@ -1,1 +1,184 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ToolNova offers free online productivity, text, image and developer tools. Simple, fast and easy to use.">
+<meta name="theme-color" content="#0b1020">
+<title>ToolNova - Free Online Tools</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7f8fc;color:#182033;line-height:1.6}
+header{background:#0b1020;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:800;color:#76e4c2}
+nav a{color:#dce3f2;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{background:linear-gradient(135deg,#0b1020,#172b50);color:white;text-align:center;padding:85px 20px 75px}
+.hero h1{font-size:clamp(34px,6vw,55px);line-height:1.15;margin-bottom:18px}
+.hero h1 span{color:#76e4c2}
+.hero p{color:#c5cee0;max-width:600px;margin:0 auto 28px}
+.search{max-width:550px;margin:auto;display:flex;background:white;border-radius:10px;padding:6px}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:13px;font-size:15px}
+.search button{background:#087e70;color:white;border:0;border-radius:7px;padding:12px 20px;cursor:pointer}
+.stats{display:flex;justify-content:center;gap:45px;margin-top:30px;color:#c5cee0;font-size:13px}
+.container{max-width:1150px;margin:auto;padding:55px 20px}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:30px;margin-bottom:8px}
+.section-title p{color:#68738a}
+.categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.cat{border:1px solid #dfe4ee;background:white;padding:9px 17px;border-radius:25px;cursor:pointer;color:#364158}
+.cat.active,.cat:hover{background:#087e70;color:white;border-color:#087e70}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;border:1px solid #e8ebf2;border-radius:13px;padding:23px;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 30px #172b5010}
+.card .icon{font-size:30px;margin-bottom:12px}
+.card h3{font-size:17px;margin-bottom:7px}
+.card p{font-size:13px;color:#68738a;margin-bottom:17px}
+.card button{background:#e7f5f1;color:#087e70;border:0;padding:9px 14px;border-radius:7px;cursor:pointer;font-weight:600}
+.tool-box{background:white;border:1px solid #e5e9f0;border-radius:14px;padding:25px;margin-top:35px;display:none}
+.tool-box textarea{width:100%;height:120px;padding:13px;border:1px solid #dce2ec;border-radius:8px;margin:15px 0;font:14px Arial}
+.tool-box button{background:#087e70;color:white;border:0;border-radius:7px;padding:11px 17px;cursor:pointer;margin:4px}
+#result{margin-top:15px;color:#087e70;font-weight:bold}
+footer{background:#0b1020;color:#bdc6d8;padding:40px 7%;text-align:center}
+footer .logo{margin-bottom:10px}
+footer a{color:#76e4c2;text-decoration:none;margin:0 8px}
+@media(max-width:600px){header{padding:17px 5%}nav a{margin-left:10px;font-size:12px}.hero{padding:65px 17px}.stats{gap:15px;flex-wrap:wrap}.container{padding:40px 17px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ToolNova.</div>
+<nav><a href="#tools">Tools</a><a href="#about">About</a></nav>
+</header>
+
+<section class="hero">
+<h1>Powerful Tools.<br><span>Absolutely Simple.</span></h1>
+<p>Discover free online tools that make your everyday work faster, easier and smarter.</p>
+<div class="search">
+<input id="search" placeholder="Search for a tool..." oninput="filterTools()">
+<button onclick="filterTools()">Search</button>
+</div>
+<div class="stats">
+<span>✦ Easy to use</span><span>✦ Free tools</span><span>✦ Mobile friendly</span>
+</div>
+</section>
+
+<main class="container" id="tools">
+<div class="section-title">
+<h2>Explore Our Tools</h2>
+<p>Everything you need, in one place.</p>
+</div>
+<div class="categories">
+<button class="cat active" onclick="category('All',this)">All Tools</button>
+<button class="cat" onclick="category('Text',this)">Text</button>
+<button class="cat" onclick="category('Developer',this)">Developer</button>
+<button class="cat" onclick="category('Productivity',this)">Productivity</button>
+</div>
+
+<div class="grid" id="grid">
+<div class="card" data-category="Text" data-name="word counter">
+<div class="icon">📝</div><h3>Word Counter</h3>
+<p>Count words and characters instantly.</p>
+<button onclick="openTool('word')">Use Tool →</button></div>
+
+<div class="card" data-category="Text" data-name="case converter">
+<div class="icon">🔠</div><h3>Case Converter</h3>
+<p>Convert text to uppercase or lowercase.</p>
+<button onclick="openTool('case')">Use Tool →</button></div>
+
+<div class="card" data-category="Text" data-name="remove extra spaces">
+<div class="icon">✂️</div><h3>Remove Extra Spaces</h3>
+<p>Clean unnecessary spaces from text.</p>
+<button onclick="openTool('spaces')">Use Tool →</button></div>
+
+<div class="card" data-category="Developer" data-name="json formatter">
+<div class="icon">{" "}</div><h3>JSON Formatter</h3>
+<p>Format and validate JSON data.</p>
+<button onclick="openTool('json')">Use Tool →</button></div>
+
+<div class="card" data-category="Productivity" data-name="text to copy">
+<div class="icon">📋</div><h3>Text Copy Tool</h3>
+<p>Write and copy text easily.</p>
+<button onclick="openTool('copy')">Use Tool →</button></div>
+
+<div class="card" data-category="Productivity" data-name="reading time calculator">
+<div class="icon">⏱️</div><h3>Reading Time</h3>
+<p>Estimate how long your text takes to read.</p>
+<button onclick="openTool('reading')">Use Tool →</button></div>
+</div>
+
+<div class="tool-box" id="toolBox">
+<h2 id="toolTitle">Online Tool</h2>
+<textarea id="toolInput" placeholder="Enter your text here..."></textarea>
+<div id="actions"></div>
+<div id="result"></div>
+</div>
+</main>
+
+<section class="container" id="about">
+<div class="section-title">
+<h2>Why ToolNova?</h2>
+<p>Simple, accessible and useful online utilities designed to save your time.</p>
+</div>
+</section>
+
+<footer>
+<div class="logo">ToolNova.</div>
+<p>Making everyday digital tasks easier.</p>
+<p style="margin-top:15px">© 2026 ToolNova. All rights reserved.</p>
+<p style="margin-top:12px"><a href="#about">About</a><a href="mailto:hello@example.com">Contact</a></p>
+</footer>
+
+<script>
+const box=document.getElementById('toolBox');
+const input=document.getElementById('toolInput');
+const actions=document.getElementById('actions');
+const result=document.getElementById('result');
+
+function openTool(type){
+box.style.display='block';
+input.value='';
+result.textContent='';
+box.scrollIntoView({behavior:'smooth'});
+const tools={
+word:['Word Counter',()=>{let t=input.value.trim();result.textContent='Words: '+(t?t.split(/\s+/).length:0)+' | Characters: '+input.value.length;}],
+case:['Case Converter',()=>{result.textContent='Choose a conversion below.';}],
+spaces:['Remove Extra Spaces',()=>{input.value=input.value.replace(/\s+/g,' ').trim();result.textContent='Extra spaces removed.';}],
+json:['JSON Formatter',()=>{try{input.value=JSON.stringify(JSON.parse(input.value),null,2);result.textContent='Valid JSON ✓';}catch(e){result.textContent='Invalid JSON: '+e.message;}}],
+copy:['Text Copy Tool',()=>{navigator.clipboard.writeText(input.value).then(()=>result.textContent='Copied successfully!').catch(()=>result.textContent='Copy not available in this browser.');}],
+reading:['Reading Time Calculator',()=>{let n=input.value.trim()?input.value.trim().split(/\s+/).length:0;result.textContent='Estimated reading time: '+Math.ceil(n/200)+' minute(s).';}]
+};
+document.getElementById('toolTitle').textContent=tools[type][0];
+let btn=document.createElement('button');
+btn.textContent=type==='case'?'Convert to UPPERCASE':'Run Tool';
+btn.onclick=()=>{if(type==='case'){input.value=input.value.toUpperCase();result.textContent='Converted successfully!';}else tools[type][1]();};
+actions.innerHTML='';
+actions.appendChild(btn);
+if(type==='case'){
+let lower=document.createElement('button');
+lower.textContent='Convert to lowercase';
+lower.onclick=()=>{input.value=input.value.toLowerCase();result.textContent='Converted successfully!';};
+actions.appendChild(lower);
+}
+if(type==='word')input.oninput=tools.word[1];
+else input.oninput=null;
+}
+
+function category(cat,button){
+document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=cat==='All'||card.dataset.category===cat?'block':'none';
+});
+}
+
+function filterTools(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.dataset.name.includes(q)?'block':'none';
+});
+document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));
+}
+</script>
+</body>
+</html>
