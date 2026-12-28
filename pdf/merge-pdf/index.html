@@ -123,11 +123,26 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <h2>Merged PDF Preview</h2>
 
 <div class="preview-box">
+
 <div class="preview-toolbar">
-<button id="prevBtn" type="button">Previous</button>
-<span id="pageIndicator">Page 1 / 1</span>
-<button id="nextBtn" type="button">Next</button>
+  <button id="prevBtn" type="button">Previous</button>
+
+  <span id="pageIndicator">Page 1 / 1</span>
+
+  <input
+    type="number"
+    id="pageInput"
+    min="1"
+    value="1"
+    placeholder="Page"
+    style="width:75px;padding:9px;border-radius:7px;border:1px solid #ddd;text-align:center;"
+  >
+
+  <button id="goPageBtn" type="button">Go</button>
+
+  <button id="nextBtn" type="button">Next</button>
 </div>
+
 
 <div class="canvas-wrap">
 <canvas id="previewCanvas"></canvas>
