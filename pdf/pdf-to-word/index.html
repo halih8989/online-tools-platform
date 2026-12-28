@@ -1,1 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10192d">
+<title>PDF to Word Converter | ToolNova</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#172235;font-family:Arial,sans-serif}
+header{background:#10192d;padding:17px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#75e4c5;text-decoration:none}
+header a:last-child{color:white;text-decoration:none;font-size:13px}
+main{max-width:850px;margin:35px auto;padding:0 16px}
+.hero{text-align:center;margin-bottom:25px}
+.hero h1{font-size:30px;margin-bottom:10px}
+.hero p{color:#697586;line-height:1.6;font-size:14px}
+.panel{background:white;border:1px solid #e3e9f0;border-radius:15px;padding:22px;margin-top:18px}
+.upload{border:2px dashed #b8d8d0;background:#f7fcfa;padding:30px 15px;text-align:center;border-radius:12px}
+.upload p{color:#697586;font-size:13px}
+input[type=file]{max-width:100%;margin-top:15px}
+input[type=text],textarea{width:100%;padding:12px;border:1px solid #dce3ec;border-radius:8px;font-size:14px}
+label{display:block;font-weight:bold;font-size:13px;margin-bottom:8px}
+.field{margin-top:20px}
+button{background:#087e70;color:white;border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.secondary{background:#e8f5f1;color:#087e70}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.status{font-size:13px;line-height:1.6;margin-top:15px;color:#697586;overflow-wrap:anywhere}
+.success{color:#087e70}.error{color:#c0392b}
+.notice{background:#fff8e8;border:1px solid #f2e2b8;padding:13px;border-radius:9px;font-size:12px;line-height:1.7;color:#755b20;margin-top:17px}
+#preview{min-height:220px;resize:vertical;line-height:1.6}
+.progress{height:8px;background:#e9eef4;border-radius:20px;margin-top:14px;overflow:hidden}
+#bar{height:100%;width:0;background:#12a68b;transition:width .2s}
+footer{text-align:center;color:#697586;font-size:12px;padding:25px}
+@media(max-width:480px){main{margin:22px auto}.panel{padding:15px}.hero h1{font-size:25px}}
+</style>
+</head>
+<body>
 
+<header>
+<a class="logo" href="/">ToolNova.</a>
+<a href="/pdf/">← PDF Tools</a>
+</header>
+
+<main>
+<section class="hero">
+<h1>PDF to Word Converter</h1>
+<p>Convert selectable text from your PDF into an editable Microsoft Word document.</p>
+</section>
+
+<section class="panel">
+<h2>Select your PDF</h2>
+<div class="upload">
+<strong>Choose a PDF document</strong>
+<p>Select a text-based PDF from your device.</p>
+<input type="file" id="pdfFile" accept=".pdf,application/pdf">
+</div>
+
+<div class="field">
+<label for="filename">Word document filename</label>
+<input type="text" id="filename" value="ToolNova-Document">
+</div>
+
+<div class="notice">
+This tool extracts selectable text. Scanned PDFs require OCR, which is not included. Complex tables, columns, images and original page formatting may not be preserved exactly.
+</div>
+
+<div class="actions">
+<button id="convertBtn">Convert to Word (.docx)</button>
+<button class="secondary" id="clearBtn">Clear</button>
+</div>
+
+<div class="status" id="status" aria-live="polite"></div>
+<div class="progress"><div id="bar"></div></div>
+</section>
+
+<section class="panel">
+<h2>Extracted text preview</h2>
+<p style="font-size:13px;color:#697586;line-height:1.6">
+You can review and edit the extracted text here before downloading your Word document.
+</p>
+<textarea id="preview" placeholder="Your extracted PDF text will appear here..." spellcheck="true"></textarea>
+<div class="actions">
+<button id="downloadBtn" class="secondary" disabled>Download Edited Word</button>
+<button id="textBtn" class="secondary" disabled>Download TXT</button>
+</div>
+</section>
+</main>
+
+<footer>© 2026 ToolNova. Making digital tasks easier.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+
+<script type="module">
+import * as pdfjsLib from
+'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.mjs';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.mjs';
+
+const $ = id => document.getElementById(id);
+
+let extractedText = '';
+
+function status(message,type=''){
+  $('status').textContent=message;
+  $('status').className='status '+type;
+}
+
+function progress(value){
+  $('bar').style.width=value+'%';
+}
+
+function filename(){
+  return ($('filename').value.trim()||'ToolNova-Document')
+    .replace(/\.docx$/i,'')
+    .replace(/[\\/:*?"<>|]/g,'-')
+    .slice(0,90);
+}
+
+function download(blob,name){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+
+async function extractPDF(file){
+  const pdf=await pdfjsLib.getDocument({
+    data:new Uint8Array(await file.arrayBuffer())
+  }).promise;
+
+  let output='';
+
+  for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
+    status(`Extracting page ${pageNo} of ${pdf.numPages}...`);
+
+    const page=await pdf.getPage(pageNo);
+    const content=await page.getTextContent();
+
+    const items=content.items
+      .filter(item=>item.str && item.transform);
+
+    const lines=[];
+
+    items.forEach(item=>{
+      const x=item.transform[4];
+      const y=item.transform[5];
+
+      let line=lines.find(l=>Math.abs(l.y-y)<3);
+
+      if(!line){
+        line={y,items:[]};
+        lines.push(line);
+      }
+
+      line.items.push({x,text:item.str});
+    });
+
+    lines.sort((a,b)=>b.y-a.y);
+
+    for(const line of lines){
+      line.items.sort((a,b)=>a.x-b.x);
+      const text=line.items.map(i=>i.text).join(' ');
+      if(text.trim())output+=text.trim()+'\n';
+    }
+
+    output+='\n';
+    progress(pageNo/pdf.numPages*100);
+  }
+
+  return output.trim();
+}
+
+async function createWord(text){
+  if(!window.docx)throw Error('Word library did not load. Refresh the page and try again.');
+
+  const {Document,Packer,Paragraph,TextRun}=window.docx;
+
+  const paragraphs=text.split(/\r?\n/).map(line=>
+    new Paragraph({
+      children:[new TextRun(line||' ')]
+    })
+  );
+
+  const document=new Document({
+    sections:[{
+      properties:{},
+      children:paragraphs
+    }]
+  });
+
+  return await Packer.toBlob(document);
+}
+
+$('convertBtn').addEventListener('click',async()=>{
+  const file=$('pdfFile').files[0];
+  if(!file){
+    status('Please select a PDF file first.','error');
+    return;
+  }
+
+  if(file.size>50*1024*1024){
+    status('This file is larger than 50 MB. Please try a smaller PDF.','error');
+    return;
+  }
+
+  const button=$('convertBtn');
+  button.disabled=true;
+  $('downloadBtn').disabled=true;
+  $('textBtn').disabled=true;
+  progress(0);
+
+  try{
+    status('Opening your PDF...');
+
+    if(!window.docx){
+      throw Error('Word library is unavailable. Check your internet connection.');
+    }
+
+    extractedText=await extractPDF(file);
+
+    if(!extractedText){
+      throw Error('No selectable text found. This PDF may be scanned or image-based.');
+    }
+
+    $('preview').value=extractedText;
+    $('downloadBtn').disabled=false;
+    $('textBtn').disabled=false;
+
+    const blob=await createWord(extractedText);
+    download(blob,filename()+'.docx');
+
+    status('Conversion successful! Your Word document has been downloaded.','success');
+
+  }catch(error){
+    console.error(error);
+    status(error.message||'Conversion failed. Please try another PDF.','error');
+  }finally{
+    button.disabled=false;
+  }
+});
+
+$('downloadBtn').addEventListener('click',async()=>{
+  const text=$('preview').value.trim();
+  if(!text)return status('There is no text to export.','error');
+
+  const button=$('downloadBtn');
+  button.disabled=true;
+
+  try{
+    const blob=await createWord(text);
+    download(blob,filename()+'.docx');
+    status('Edited Word document downloaded.','success');
+  }catch(error){
+    status(error.message,'error');
+  }finally{
+    button.disabled=false;
+  }
+});
+
+$('textBtn').addEventListener('click',()=>{
+  const text=$('preview').value;
+  if(!text.trim())return;
+
+  download(
+    new Blob([text],{type:'text/plain;charset=utf-8'}),
+    filename()+'.txt'
+  );
+  status('Text file downloaded.','success');
+});
+
+$('clearBtn').addEventListener('click',()=>{
+  $('pdfFile').value='';
+  $('preview').value='';
+  $('filename').value='ToolNova-Document';
+  extractedText='';
+  progress(0);
+  $('downloadBtn').disabled=true;
+  $('textBtn').disabled=true;
+  status('Ready. Select a PDF to begin.');
+});
+</script>
+</body>
+</html>
