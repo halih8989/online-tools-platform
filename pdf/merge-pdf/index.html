@@ -1,1 +1,491 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merge PDF - ToolNova</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#68758b;--primary:#5b55e7;--border:#e4e8f0;--green:#13865c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:white;border-bottom:1px solid var(--border);padding:17px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:800;color:var(--primary);text-decoration:none}
+.logo span{color:var(--text)}
+header small{color:var(--muted)}
+main{max-width:900px;margin:35px auto;padding:0 16px 50px}
+.intro{text-align:center;margin-bottom:25px}
+.intro h1{font-size:32px;margin:0 0 10px}
+.intro p{color:var(--muted);line-height:1.6}
+.panel{background:white;border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 5px 20px #17203308}
+.upload{border:2px dashed #c9cbed;border-radius:13px;padding:30px 15px;text-align:center;background:#fafaff}
+.upload h3{margin:0 0 8px}
+.upload p{font-size:14px;color:var(--muted)}
+input[type=file]{max-width:100%;margin-top:12px}
+button{border:0;border-radius:9px;padding:11px 16px;background:var(--primary);color:white;font-weight:700;cursor:pointer;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:#edf0ff;color:var(--primary)}
+.danger{background:#fff0f0;color:#c03939}
+.file-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.file-heading h2{font-size:19px;margin:0}
+.file-list{margin-top:15px;display:grid;gap:10px}
+.file-item{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--border);border-radius:11px;background:#fff}
+.file-number{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#edf0ff;color:var(--primary);font-weight:800;flex-shrink:0}
+.file-details{flex:1;min-width:0}
+.file-name{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.file-size{font-size:12px;color:var(--muted);margin-top:5px}
+.file-actions{display:flex;gap:5px;flex-wrap:wrap}
+.file-actions button{padding:8px 10px;font-size:12px}
+.empty{text-align:center;color:var(--muted);font-size:14px;padding:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.info{font-size:13px;color:var(--muted);line-height:1.6;margin-top:14px}
+.progress-wrap{display:none;margin-top:18px}
+.progress-label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.progress{height:9px;background:#e9eaf2;border-radius:20px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--primary);transition:width .2s}
+.error{display:none;background:#fff0f0;color:#a52b2b;padding:13px;border-radius:10px;margin-top:15px;font-size:14px;line-height:1.6}
+.success{display:none;background:#eaf8f1;color:#176c4a;padding:13px;border-radius:10px;margin-top:15px;font-size:14px;line-height:1.6}
+.preview{display:none}
+.preview h2{font-size:20px;margin:0 0 15px}
+.preview-box{background:#343946;border-radius:12px;padding:14px;min-height:330px}
+.preview-toolbar{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;color:white;margin-bottom:13px;font-size:13px}
+.preview-toolbar button{background:#555d70;padding:8px 12px}
+.canvas-wrap{display:flex;justify-content:center;overflow:auto;min-height:250px}
+#previewCanvas{display:none;max-width:100%;height:auto;background:white}
+.preview-message{color:white;text-align:center;padding:80px 10px;font-size:14px}
+.download-row{margin-top:16px}
+.warning{background:#fff8e8;border:1px solid #f2dfb2;border-radius:10px;padding:13px;color:#77551b;font-size:13px;line-height:1.6;margin-top:16px}
+@media(max-width:600px){
+ main{margin-top:22px}
+ .intro h1{font-size:27px}
+ .file-item{flex-wrap:wrap}
+ .file-actions{width:100%;padding-left:42px}
+ .file-actions button{flex:1}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="/">Tool<span>Nova</span></a>
+<small>Free Online PDF Tools</small>
+</header>
+
+<main>
+<section class="intro">
+<h1>Merge PDF</h1>
+<p>Combine multiple PDF files into one document. Arrange their order before merging.</p>
+</section>
+
+<section class="panel">
+<div class="upload">
+<h3>Select PDF files</h3>
+<p>Choose two or more PDF files to combine into one document.</p>
+<input type="file" id="fileInput" accept=".pdf,application/pdf" multiple>
+</div>
+
+<div class="info" id="fileInfo">No PDF files selected yet.</div>
+</section>
+
+<section class="panel">
+<div class="file-heading">
+<h2>Selected PDF files</h2>
+<button class="secondary" id="clearBtn" type="button">Clear All</button>
+</div>
+
+<div class="file-list" id="fileList">
+<div class="empty">Your selected files will appear here.</div>
+</div>
+
+<div class="actions">
+<button id="mergeBtn" disabled>Merge PDF Files</button>
+</div>
+
+<div class="progress-wrap" id="progressWrap">
+<div class="progress-label">
+<span id="progressText">Preparing...</span>
+<span id="progressPercent">0%</span>
+</div>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+</div>
+
+<div class="error" id="errorBox"></div>
+<div class="success" id="successBox"></div>
+
+<p class="info">Tip: Use the Up and Down buttons to arrange files in your preferred order. The final PDF follows this sequence.</p>
+</section>
+
+<section class="panel preview" id="previewSection">
+<h2>Merged PDF Preview</h2>
+
+<div class="preview-box">
+<div class="preview-toolbar">
+<button id="prevBtn" type="button">Previous</button>
+<span id="pageIndicator">Page 1 / 1</span>
+<button id="nextBtn" type="button">Next</button>
+</div>
+
+<div class="canvas-wrap">
+<canvas id="previewCanvas"></canvas>
+<div class="preview-message" id="previewMessage">Preparing preview...</div>
+</div>
+</div>
+
+<div class="download-row">
+<button id="downloadBtn" type="button">Download Merged PDF</button>
+</div>
+
+<p class="info">Preview your merged document before downloading it. The original PDF files remain unchanged.</p>
+</section>
+
+<div class="warning">
+<strong>Privacy:</strong> Your PDFs are processed directly in your browser. They are not uploaded to a ToolNova server. Password-protected or damaged PDFs may not be supported.
+</div>
+</main>
+
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+const $ = id => document.getElementById(id);
+
+const fileInput = $("fileInput");
+const fileList = $("fileList");
+const fileInfo = $("fileInfo");
+const mergeBtn = $("mergeBtn");
+const clearBtn = $("clearBtn");
+const progressWrap = $("progressWrap");
+const progressBar = $("progressBar");
+const progressText = $("progressText");
+const progressPercent = $("progressPercent");
+const errorBox = $("errorBox");
+const successBox = $("successBox");
+const previewSection = $("previewSection");
+const previewCanvas = $("previewCanvas");
+const previewMessage = $("previewMessage");
+const pageIndicator = $("pageIndicator");
+const prevBtn = $("prevBtn");
+const nextBtn = $("nextBtn");
+const downloadBtn = $("downloadBtn");
+
+let files = [];
+let mergedBlob = null;
+let mergedPdf = null;
+let currentPage = 1;
+let isProcessing = false;
+let renderTask = null;
+let renderId = 0;
+
+function formatBytes(bytes){
+ if(bytes < 1024) return bytes + " B";
+ if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + " KB";
+ return (bytes/(1024*1024)).toFixed(2) + " MB";
+}
+
+function escapeHtml(value){
+ return String(value).replace(/[&<>"']/g,ch=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[ch]));
+}
+
+function showError(message){
+ errorBox.style.display="block";
+ errorBox.textContent=message;
+}
+
+function clearMessages(){
+ errorBox.style.display="none";
+ successBox.style.display="none";
+}
+
+function updateButtons(){
+ mergeBtn.disabled=files.length<2 || isProcessing;
+ clearBtn.disabled=isProcessing || files.length===0;
+ fileInput.disabled=isProcessing;
+}
+
+fileInput.addEventListener("change",()=>{
+ clearMessages();
+
+ const chosen=Array.from(fileInput.files || []);
+ let added=0;
+
+ chosen.forEach(file=>{
+  if(file.type!=="application/pdf" && !file.name.toLowerCase().endsWith(".pdf")){
+   return;
+  }
+
+  files.push(file);
+  added++;
+ });
+
+ fileInput.value="";
+
+ if(added===0 && chosen.length){
+  showError("Please select valid PDF files.");
+ }
+
+ mergedBlob=null;
+ mergedPdf=null;
+ previewSection.style.display="none";
+
+ renderFiles();
+});
+
+function renderFiles(){
+ fileList.innerHTML="";
+
+ if(files.length===0){
+  fileList.innerHTML='<div class="empty">Your selected files will appear here.</div>';
+ }else{
+  files.forEach((file,index)=>{
+   const item=document.createElement("div");
+   item.className="file-item";
+
+   item.innerHTML=`
+    <div class="file-number">${index+1}</div>
+    <div class="file-details">
+     <div class="file-name">${escapeHtml(file.name)}</div>
+     <div class="file-size">${formatBytes(file.size)}</div>
+    </div>
+    <div class="file-actions">
+     <button class="secondary up" type="button" ${index===0?"disabled":""}>↑ Up</button>
+     <button class="secondary down" type="button" ${index===files.length-1?"disabled":""}>↓ Down</button>
+     <button class="danger remove" type="button">Remove</button>
+    </div>
+   `;
+
+   item.querySelector(".up").addEventListener("click",()=>moveFile(index,-1));
+   item.querySelector(".down").addEventListener("click",()=>moveFile(index,1));
+   item.querySelector(".remove").addEventListener("click",()=>removeFile(index));
+
+   fileList.appendChild(item);
+  });
+ }
+
+ const totalSize=files.reduce((sum,file)=>sum+file.size,0);
+ fileInfo.textContent=files.length
+  ? files.length+" PDF file(s) selected • Total size: "+formatBytes(totalSize)
+  : "No PDF files selected yet.";
+
+ updateButtons();
+}
+
+function moveFile(index,direction){
+ const newIndex=index+direction;
+ if(newIndex<0 || newIndex>=files.length) return;
+
+ [files[index],files[newIndex]]=[files[newIndex],files[index]];
+ invalidateOutput();
+ renderFiles();
+}
+
+function removeFile(index){
+ files.splice(index,1);
+ invalidateOutput();
+ renderFiles();
+}
+
+function invalidateOutput(){
+ mergedBlob=null;
+ mergedPdf=null;
+ previewSection.style.display="none";
+ clearMessages();
+}
+
+clearBtn.addEventListener("click",()=>{
+ if(isProcessing) return;
+ files=[];
+ fileInput.value="";
+ invalidateOutput();
+ progressWrap.style.display="none";
+ renderFiles();
+});
+
+function setProgress(percent,message){
+ progressWrap.style.display="block";
+ progressBar.style.width=percent+"%";
+ progressPercent.textContent=Math.round(percent)+"%";
+ progressText.textContent=message;
+}
+
+mergeBtn.addEventListener("click",mergeFiles);
+
+async function mergeFiles(){
+ if(files.length<2 || isProcessing) return;
+
+ isProcessing=true;
+ updateButtons();
+ clearMessages();
+ invalidateOutput();
+
+ try{
+  const {PDFDocument}=PDFLib;
+  const output=await PDFDocument.create();
+
+  let totalPages=0;
+
+  for(let i=0;i<files.length;i++){
+   const file=files[i];
+
+   setProgress(
+    (i/files.length)*90,
+    "Processing file "+(i+1)+" of "+files.length+"..."
+   );
+
+   const bytes=await file.arrayBuffer();
+   const source=await PDFDocument.load(bytes);
+
+   const pageIndices=source.getPageIndices();
+   const copiedPages=await output.copyPages(source,pageIndices);
+
+   copiedPages.forEach(page=>output.addPage(page));
+   totalPages+=copiedPages.length;
+
+   await new Promise(resolve=>setTimeout(resolve,0));
+  }
+
+  setProgress(95,"Creating final merged PDF...");
+
+  const finalBytes=await output.save();
+  mergedBlob=new Blob([finalBytes],{type:"application/pdf"});
+
+  setProgress(100,"Merge completed successfully.");
+
+  successBox.style.display="block";
+  successBox.textContent=
+   "Successfully merged "+files.length+" PDF files into one document with "+totalPages+" pages. Final size: "+formatBytes(mergedBlob.size);
+
+  previewSection.style.display="block";
+  currentPage=1;
+
+  await loadMergedPreview();
+
+ }catch(error){
+  console.error(error);
+  mergedBlob=null;
+  mergedPdf=null;
+
+  showError(
+   "Could not merge the selected PDFs. One of the files may be damaged, encrypted or unsupported. Please check the files and try again."
+  );
+
+ }finally{
+  isProcessing=false;
+  updateButtons();
+ }
+}
+
+async function loadMergedPreview(){
+ if(!mergedBlob) return;
+
+ previewMessage.style.display="block";
+ previewMessage.textContent="Loading merged PDF preview...";
+ previewCanvas.style.display="none";
+
+ try{
+  const bytes=await mergedBlob.arrayBuffer();
+  const task=pdfjsLib.getDocument({data:new Uint8Array(bytes)});
+  mergedPdf=await task.promise;
+  currentPage=1;
+  await renderPage();
+ }catch(error){
+  console.error(error);
+  previewMessage.textContent="Preview could not be loaded. You can still download the merged PDF.";
+  previewCanvas.style.display="none";
+  prevBtn.disabled=true;
+  nextBtn.disabled=true;
+ }
+}
+
+async function renderPage(){
+ if(!mergedPdf) return;
+
+ const thisRender=++renderId;
+
+ if(renderTask){
+  try{renderTask.cancel();}catch(e){}
+  renderTask=null;
+ }
+
+ previewMessage.style.display="block";
+ previewMessage.textContent="Rendering page...";
+ previewCanvas.style.display="none";
+
+ try{
+  const page=await mergedPdf.getPage(currentPage);
+  if(thisRender!==renderId) return;
+
+  const base=page.getViewport({scale:1});
+  const maxWidth=Math.min(850,window.innerWidth-65);
+  const scale=Math.min(maxWidth/base.width,1.5);
+  const viewport=page.getViewport({scale});
+
+  previewCanvas.width=Math.floor(viewport.width);
+  previewCanvas.height=Math.floor(viewport.height);
+
+  const context=previewCanvas.getContext("2d");
+
+  renderTask=page.render({
+   canvasContext:context,
+   viewport
+  });
+
+  await renderTask.promise;
+  renderTask=null;
+
+  if(thisRender!==renderId) return;
+
+  previewCanvas.style.display="block";
+  previewMessage.style.display="none";
+
+  pageIndicator.textContent=
+   "Page "+currentPage+" / "+mergedPdf.numPages;
+
+  prevBtn.disabled=currentPage<=1;
+  nextBtn.disabled=currentPage>=mergedPdf.numPages;
+
+ }catch(error){
+  if(error && error.name==="RenderingCancelledException") return;
+  console.error(error);
+  previewMessage.textContent="Unable to display this page.";
+  previewCanvas.style.display="none";
+ }
+}
+
+prevBtn.addEventListener("click",()=>{
+ if(!mergedPdf || currentPage<=1) return;
+ currentPage--;
+ renderPage();
+});
+
+nextBtn.addEventListener("click",()=>{
+ if(!mergedPdf || currentPage>=mergedPdf.numPages) return;
+ currentPage++;
+ renderPage();
+});
+
+downloadBtn.addEventListener("click",()=>{
+ if(!mergedBlob) return;
+
+ const url=URL.createObjectURL(mergedBlob);
+ const link=document.createElement("a");
+
+ link.href=url;
+ link.download="ToolNova-Merged-PDF.pdf";
+
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+});
+
+renderFiles();
+</script>
+</body>
+</html>
