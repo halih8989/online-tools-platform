@@ -1,1 +1,514 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotate PDF Online Free | ToolNova</title>
+<meta name="description" content="Rotate all PDF pages or selected pages individually. Preview, undo changes and download your rotated PDF free with ToolNova.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#172033;font-family:Arial,sans-serif}
+header{background:#101a35;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center}
+header a{color:#fff;text-decoration:none}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:#7c9cff}
+main{max-width:1100px;margin:32px auto;padding:0 16px}
+.hero{text-align:center;margin-bottom:25px}
+.hero h1{font-size:30px;margin:0 0 9px}
+.hero p{color:#64748b;margin:0}
+.panel{background:white;border:1px solid #e5eaf2;border-radius:15px;padding:20px;margin-bottom:18px;box-shadow:0 5px 20px #17203308}
+.upload{border:2px dashed #aab9d2;text-align:center;padding:35px 15px;border-radius:12px;cursor:pointer}
+.upload:hover{border-color:#5579e8;background:#f8faff}
+.upload strong{display:block;font-size:19px;margin-bottom:8px}
+input,button{font:inherit}
+button{border:0;border-radius:8px;padding:10px 15px;background:#e9eef8;color:#243454;font-weight:600;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:#315de5;color:white}
+button.dark{background:#172744;color:white}
+button.danger{background:#fff0f0;color:#b42318}
+button:hover:not(:disabled){filter:brightness(.96)}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+.fileinfo{color:#526078;font-size:14px;margin-top:12px;overflow-wrap:anywhere}
+.status{font-size:14px;margin-top:12px;line-height:1.5}
+.error{color:#b42318}
+.success{color:#087443}
+.muted{color:#718096;font-size:13px}
+.section-title{font-size:18px;font-weight:750;margin-bottom:12px}
+.selection{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:15px 0}
+.selection input{width:170px;max-width:100%;padding:10px;border:1px solid #d5ddeb;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px;margin-top:16px}
+.page-card{border:1px solid #e1e7f0;border-radius:11px;padding:10px;background:#fbfcff;min-width:0}
+.page-card.selected{border:2px solid #4770e8;background:#f2f6ff;padding:9px}
+.page-card canvas{display:block;width:100%;height:165px;object-fit:contain;background:#edf1f7;border-radius:5px}
+.page-top{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:9px;font-size:13px}
+.page-top label{display:flex;gap:5px;align-items:center}
+.page-actions{display:flex;gap:5px;margin-top:9px}
+.page-actions button{flex:1;padding:8px 4px;font-size:12px}
+.preview-note{font-size:13px;color:#64748b;margin-top:12px}
+.progress{height:8px;background:#e8edf5;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress div{height:100%;width:0;background:#315de5;transition:width .2s}
+#editor{display:none}
+#downloadArea{display:none}
+footer{text-align:center;padding:25px;color:#718096;font-size:13px}
+footer a{color:#315de5;text-decoration:none}
+@media(max-width:600px){
+ main{margin:22px auto}
+ .hero h1{font-size:25px}
+ .panel{padding:14px}
+ header{padding:15px 17px}
+ .toolbar button{flex:1}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="/">Tool<span>Nova</span></a>
+<a href="/pdf/">← PDF Workspace</a>
+</header>
+
+<main>
+<div class="hero">
+<h1>Rotate PDF Online</h1>
+<p>Rotate all pages or adjust individual pages exactly the way you want.</p>
+</div>
+
+<section class="panel">
+<div class="upload" id="uploadBox">
+<strong>Choose a PDF File</strong>
+<span class="muted">Tap here to upload your PDF</span>
+<p class="muted">Your original file will remain unchanged.</p>
+<input id="fileInput" type="file" accept=".pdf,application/pdf" hidden>
+</div>
+<div id="fileInfo" class="fileinfo"></div>
+<div id="status" class="status" role="status"></div>
+</section>
+
+<div id="editor">
+<section class="panel">
+<div class="section-title">Rotate All Pages</div>
+<div class="toolbar">
+<button id="allLeft">↶ All Left 90°</button>
+<button id="allRight">↷ All Right 90°</button>
+<button id="all180">↻ All 180°</button>
+<button id="resetAll" class="danger">Reset All</button>
+</div>
+<p class="muted">These actions apply to every page, including pages you previously rotated individually.</p>
+</section>
+
+<section class="panel">
+<div class="section-title">Select Pages</div>
+<div class="selection">
+<button id="selectAll">Select All</button>
+<button id="deselectAll">Deselect All</button>
+<button id="oddPages">Odd Pages</button>
+<button id="evenPages">Even Pages</button>
+</div>
+<div class="selection">
+<input id="rangeInput" type="text" placeholder="Example: 1-5, 8, 10">
+<button id="selectRange">Select Range</button>
+</div>
+<p class="muted">Enter page numbers or ranges separated by commas.</p>
+<div class="section-title" style="margin-top:20px">Rotate Selected Pages</div>
+<div class="toolbar">
+<button id="selectedLeft">↶ Left 90°</button>
+<button id="selectedRight">↷ Right 90°</button>
+<button id="selected180">180°</button>
+<button id="selectedReset" class="danger">Reset Selected</button>
+</div>
+<div class="toolbar">
+<button id="undoBtn">↶ Undo</button>
+<button id="redoBtn">↷ Redo</button>
+</div>
+<div id="selectionInfo" class="muted">0 pages selected</div>
+</section>
+
+<section class="panel">
+<div class="section-title">Page Preview & Individual Rotation</div>
+<p class="muted">You can rotate any page separately. Select multiple pages to rotate them together.</p>
+<div id="pageGrid" class="grid"></div>
+<div class="preview-note">Preview shows your rotation changes. Changes are saved into the PDF only when you download it.</div>
+</section>
+
+<section class="panel" id="downloadArea">
+<div class="section-title">Download Your Rotated PDF</div>
+<p id="downloadInfo" class="muted"></p>
+<button id="downloadBtn" class="primary">Download Rotated PDF</button>
+<div id="progress" class="progress" style="display:none"><div id="progressBar"></div></div>
+<div id="downloadStatus" class="status"></div>
+</section>
+</div>
+
+<section class="panel">
+<div class="section-title">How to Rotate a PDF</div>
+<p class="muted">1. Upload your PDF file.</p>
+<p class="muted">2. Rotate all pages or select individual pages.</p>
+<p class="muted">3. Preview your changes and use Undo or Redo if needed.</p>
+<p class="muted">4. Download your updated PDF.</p>
+</section>
+</main>
+
+<footer>
+ToolNova — Free Online PDF Tools<br>
+<a href="/">Home</a> · <a href="/pdf/">PDF Workspace</a>
+</footer>
+
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+const $ = id => document.getElementById(id);
+const { PDFDocument, degrees } = PDFLib;
+
+let originalBytes = null;
+let originalName = "document.pdf";
+let pdfPreview = null;
+let pageStates = [];
+let selectedPages = new Set();
+let history = [];
+let historyIndex = -1;
+let renderToken = 0;
+
+const uploadBox = $("uploadBox");
+const fileInput = $("fileInput");
+const pageGrid = $("pageGrid");
+
+uploadBox.addEventListener("click",()=>fileInput.click());
+
+fileInput.addEventListener("change",async()=>{
+ const file=fileInput.files[0];
+ if(!file)return;
+
+ if(file.type!=="application/pdf" && !file.name.toLowerCase().endsWith(".pdf")){
+  showStatus("Please select a valid PDF file.","error");
+  return;
+ }
+
+ try{
+  $("editor").style.display="none";
+  $("downloadArea").style.display="none";
+  showStatus("Loading PDF...","");
+
+  originalBytes=await file.arrayBuffer();
+  originalName=file.name;
+
+  const loading=pdfjsLib.getDocument({
+   data:new Uint8Array(originalBytes.slice(0))
+  });
+
+  pdfPreview=await loading.promise;
+
+  pageStates=Array.from(
+   {length:pdfPreview.numPages},
+   ()=>0
+  );
+
+  selectedPages.clear();
+  history=[];
+  historyIndex=-1;
+  saveHistory();
+
+  $("fileInfo").textContent=
+   file.name+" · "+pdfPreview.numPages+" pages · "+
+   formatSize(file.size);
+
+  $("editor").style.display="block";
+  $("downloadArea").style.display="block";
+  $("downloadInfo").textContent=
+   pdfPreview.numPages+" pages ready for rotation.";
+
+  $("downloadStatus").textContent="";
+  showStatus("PDF loaded successfully.","success");
+
+  updateSelectionInfo();
+  await renderAllPages();
+
+ }catch(error){
+  console.error(error);
+  showStatus("Could not open this PDF. Please try another file.","error");
+ }
+});
+
+function formatSize(bytes){
+ if(bytes<1024)return bytes+" B";
+ if(bytes<1024*1024)return (bytes/1024).toFixed(1)+" KB";
+ return (bytes/1024/1024).toFixed(2)+" MB";
+}
+
+function showStatus(message,type){
+ $("status").textContent=message;
+ $("status").className="status "+(type||"");
+}
+
+function saveHistory(){
+ history=history.slice(0,historyIndex+1);
+ history.push([...pageStates]);
+ historyIndex=history.length-1;
+ updateHistoryButtons();
+}
+
+function updateHistoryButtons(){
+ $("undoBtn").disabled=historyIndex<=0;
+ $("redoBtn").disabled=historyIndex>=history.length-1;
+}
+
+function changeRotation(pages,angle){
+ if(!pages.length)return;
+
+ pages.forEach(i=>{
+  pageStates[i]=((pageStates[i]+angle)%360+360)%360;
+ });
+
+ saveHistory();
+ updateSelectionInfo();
+ renderAllPages();
+}
+
+function resetPages(pages){
+ if(!pages.length)return;
+
+ pages.forEach(i=>pageStates[i]=0);
+ saveHistory();
+ updateSelectionInfo();
+ renderAllPages();
+}
+
+function selectedIndexes(){
+ return [...selectedPages].sort((a,b)=>a-b);
+}
+
+function updateSelectionInfo(){
+ $("selectionInfo").textContent=
+ selectedPages.size+" pages selected";
+
+ document.querySelectorAll(".page-card").forEach(card=>{
+  const i=Number(card.dataset.index);
+  card.classList.toggle("selected",selectedPages.has(i));
+  const check=card.querySelector("input");
+  if(check)check.checked=selectedPages.has(i);
+ });
+}
+
+function setSelection(indexes){
+ selectedPages=new Set(indexes);
+ updateSelectionInfo();
+}
+
+function selectAll(){
+ setSelection(pageStates.map((_,i)=>i));
+}
+
+$("selectAll").onclick=selectAll;
+$("deselectAll").onclick=()=>setSelection([]);
+$("oddPages").onclick=()=>{
+ setSelection(pageStates.map((_,i)=>i).filter(i=>(i+1)%2===1));
+};
+$("evenPages").onclick=()=>{
+ setSelection(pageStates.map((_,i)=>i).filter(i=>(i+1)%2===0));
+};
+
+$("selectRange").onclick=()=>{
+ const value=$("rangeInput").value.trim();
+ if(!value)return;
+
+ const indexes=new Set();
+
+ try{
+  value.split(",").forEach(part=>{
+   const p=part.trim();
+   if(!p)return;
+
+   if(p.includes("-")){
+    const bits=p.split("-");
+    if(bits.length!==2)throw Error();
+    const start=Number(bits[0].trim());
+    const end=Number(bits[1].trim());
+
+    if(!Number.isInteger(start)||!Number.isInteger(end)||
+       start<1||end<start||end>pageStates.length)throw Error();
+
+    for(let n=start;n<=end;n++)indexes.add(n-1);
+   }else{
+    const n=Number(p);
+    if(!Number.isInteger(n)||n<1||n>pageStates.length)throw Error();
+    indexes.add(n-1);
+   }
+  });
+
+  setSelection([...indexes]);
+  showStatus("Page selection updated.","success");
+ }catch(e){
+  showStatus("Invalid page range. Check the page numbers and try again.","error");
+ }
+};
+
+$("allLeft").onclick=()=>changeRotation(pageStates.map((_,i)=>i),-90);
+$("allRight").onclick=()=>changeRotation(pageStates.map((_,i)=>i),90);
+$("all180").onclick=()=>changeRotation(pageStates.map((_,i)=>i),180);
+$("resetAll").onclick=()=>resetPages(pageStates.map((_,i)=>i));
+
+$("selectedLeft").onclick=()=>changeRotation(selectedIndexes(),-90);
+$("selectedRight").onclick=()=>changeRotation(selectedIndexes(),90);
+$("selected180").onclick=()=>changeRotation(selectedIndexes(),180);
+$("selectedReset").onclick=()=>resetPages(selectedIndexes());
+
+$("undoBtn").onclick=()=>{
+ if(historyIndex<=0)return;
+ historyIndex--;
+ pageStates=[...history[historyIndex]];
+ updateHistoryButtons();
+ updateSelectionInfo();
+ renderAllPages();
+};
+
+$("redoBtn").onclick=()=>{
+ if(historyIndex>=history.length-1)return;
+ historyIndex++;
+ pageStates=[...history[historyIndex]];
+ updateHistoryButtons();
+ updateSelectionInfo();
+ renderAllPages();
+};
+
+async function renderAllPages(){
+ const token=++renderToken;
+ pageGrid.innerHTML="";
+
+ for(let i=0;i<pageStates.length;i++){
+  if(token!==renderToken)return;
+
+  const card=document.createElement("div");
+  card.className="page-card";
+  card.dataset.index=i;
+
+  const top=document.createElement("div");
+  top.className="page-top";
+
+  const label=document.createElement("label");
+  const check=document.createElement("input");
+  check.type="checkbox";
+  check.checked=selectedPages.has(i);
+
+  check.addEventListener("change",()=>{
+   if(check.checked)selectedPages.add(i);
+   else selectedPages.delete(i);
+   updateSelectionInfo();
+  });
+
+  const pageLabel=document.createElement("span");
+  pageLabel.textContent="Page "+(i+1);
+  label.append(check,pageLabel);
+
+  const angle=document.createElement("span");
+  angle.textContent=pageStates[i]+"°";
+
+  top.append(label,angle);
+
+  const canvas=document.createElement("canvas");
+  canvas.setAttribute("aria-label","Preview of page "+(i+1));
+
+  const actions=document.createElement("div");
+  actions.className="page-actions";
+
+  const left=document.createElement("button");
+  left.textContent="↶ Left";
+  left.onclick=()=>changeRotation([i],-90);
+
+  const right=document.createElement("button");
+  right.textContent="↷ Right";
+  right.onclick=()=>changeRotation([i],90);
+
+  actions.append(left,right);
+  card.append(top,canvas,actions);
+  pageGrid.append(card);
+
+  try{
+   const page=await pdfPreview.getPage(i+1);
+   const viewport=page.getViewport({
+    scale:0.65,
+    rotation:pageStates[i]
+   });
+
+   canvas.width=viewport.width;
+   canvas.height=viewport.height;
+
+   await page.render({
+    canvasContext:canvas.getContext("2d"),
+    viewport:viewport
+   }).promise;
+
+   page.cleanup();
+  }catch(error){
+   console.error("Page preview error",error);
+  }
+
+  if(token!==renderToken)return;
+ }
+ updateSelectionInfo();
+}
+
+$("downloadBtn").onclick=async()=>{
+ if(!originalBytes)return;
+
+ const btn=$("downloadBtn");
+ btn.disabled=true;
+ btn.textContent="Preparing PDF...";
+ $("downloadStatus").textContent="Saving page rotations...";
+ $("progress").style.display="block";
+ $("progressBar").style.width="10%";
+
+ try{
+  const pdf=await PDFDocument.load(originalBytes.slice(0),{
+   updateMetadata:false
+  });
+
+  const pages=pdf.getPages();
+
+  pages.forEach((page,i)=>{
+   const originalRotation=page.getRotation().angle;
+   page.setRotation(degrees(
+    ((originalRotation+pageStates[i])%360+360)%360
+   ));
+  });
+
+  $("progressBar").style.width="60%";
+
+  const bytes=await pdf.save();
+  $("progressBar").style.width="90%";
+
+  const blob=new Blob([bytes],{type:"application/pdf"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+
+  a.href=url;
+  a.download=originalName.replace(/\.pdf$/i,"")+"_rotated.pdf";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+  $("progressBar").style.width="100%";
+  $("downloadStatus").textContent=
+   "Your rotated PDF is ready. File size: "+formatSize(blob.size);
+  $("downloadStatus").className="status success";
+
+ }catch(error){
+  console.error(error);
+  $("downloadStatus").textContent=
+   "Could not save this PDF. Please try again with another file.";
+  $("downloadStatus").className="status error";
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Download Rotated PDF";
+ }
+};
+
+</script>
+</body>
+</html>
+
