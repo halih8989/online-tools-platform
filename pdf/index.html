@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +16,6 @@
   --bg:#f3f6fa;
   --muted:#697586;
   --border:#e3e9f0;
-  --white:#fff;
 }
 *{box-sizing:border-box}
 body{
@@ -102,167 +102,21 @@ main{
   line-height:1.6;
   min-height:40px;
 }
-button,.action-link,input,select{
-  font:inherit;
-}
-button{
-  border:0;
-  border-radius:8px;
+.tool-button{
+  display:block;
+  width:100%;
+  margin-top:12px;
   padding:11px 15px;
   background:var(--green-dark);
   color:white;
+  border-radius:8px;
+  text-decoration:none;
+  text-align:center;
   font-size:13px;
   font-weight:600;
-  cursor:pointer;
 }
-button:hover{filter:brightness(1.06)}
-button:disabled{
-  opacity:.45;
-  cursor:not-allowed;
-}
-button.secondary{
-  background:#e8f5f1;
-  color:#087e70;
-}
-button.dark{
-  background:#172235;
-}
-button.light{
-  background:#eef2f7;
-  color:#172235;
-}
-.tool-card button{
-  width:100%;
-  margin-top:8px;
-}
-.panel{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:20px;
-  margin-top:18px;
-  box-shadow:0 4px 18px rgba(20,35,60,.035);
-}
-.panel h2{
-  margin:0 0 8px;
-  font-size:21px;
-}
-.panel-description{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
-  margin:0 0 18px;
-}
-.tool-panel{display:none}
-.tool-panel.active{display:block}
-.upload{
-  border:2px dashed #b8d8d0;
-  background:#f7fcfa;
-  border-radius:12px;
-  padding:25px 15px;
-  text-align:center;
-}
-.upload strong{font-size:15px}
-.upload p{
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.5;
-}
-input[type=file]{
-  display:block;
-  max-width:100%;
-  margin:14px auto 0;
-}
-input[type=text],input[type=number],select,textarea{
-  border:1px solid #dce3ec;
-  background:#f8fafc;
-  color:#172235;
-  padding:11px;
-  border-radius:8px;
-  width:100%;
-  font-size:13px;
-}
-.field{
-  margin:15px 0;
-}
-.field label{
-  display:block;
-  font-size:13px;
-  font-weight:bold;
-  margin-bottom:7px;
-}
-.help{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-  margin-top:7px;
-}
-.actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-top:16px;
-}
-.status{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
-  margin-top:14px;
-  overflow-wrap:anywhere;
-}
-.status.success{color:#087e70}
-.status.error{color:#c0392b}
-.notice{
-  padding:13px;
-  border-radius:9px;
-  background:#fff8e8;
-  border:1px solid #f2e2b8;
-  color:#755b20;
-  font-size:12px;
-  line-height:1.7;
-  margin:15px 0;
-}
-.result{
-  background:#f0f8f6;
-  border:1px solid #d5eee6;
-  padding:14px;
-  border-radius:10px;
-  margin-top:15px;
-  font-size:13px;
-  line-height:1.7;
-}
-.hidden{display:none!important}
-.editor-toolbar{
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  margin-bottom:10px;
-}
-.editor-toolbar button{
-  padding:9px 12px;
-}
-#wordEditor{
-  min-height:300px;
-  padding:20px;
-  border:1px solid #dce3ec;
-  border-radius:9px;
-  background:white;
-  outline:none;
-  font-family:Arial,sans-serif;
-  font-size:15px;
-  line-height:1.8;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-#wordEditor:focus{
-  border-color:#12a68b;
-}
-.page-range-example{
-  background:#f4f7fb;
-  padding:10px;
-  border-radius:8px;
-  font-size:12px;
-  color:#596579;
+.tool-button:hover{
+  filter:brightness(1.08);
 }
 footer{
   text-align:center;
@@ -283,10 +137,7 @@ footer{
   .tool-card{padding:13px}
   .tool-card h3{font-size:14px}
   .tool-card p{font-size:12px;min-height:55px}
-  .tool-card button{font-size:12px;padding:10px 7px}
-  .panel{padding:14px}
-  .panel h2{font-size:19px}
-  button{padding:10px 12px}
+  .tool-button{font-size:12px;padding:10px 7px}
 }
 </style>
 </head>
@@ -302,7 +153,11 @@ footer{
 
 <section class="hero">
   <h1>PDF Tools Hub</h1>
-  <p>Everything you need to manage your PDF documents.<br>Simple, fast and free online tools.</p>
+  <p>
+    Everything you need to manage your PDF documents.<br>
+    Simple, fast and free online tools.
+  </p>
+
   <div class="privacy">
     🔒 <strong>Your privacy matters.</strong>
     Your documents are processed locally in your browser.
@@ -319,7 +174,7 @@ footer{
     <h3>PDF to Word</h3>
     <p>Extract text from a PDF and create an editable Word document.</p>
     <a class="tool-button" href="/pdf/pdf-to-word/">
-  Open Tool →
+      Open Tool →
     </a>
   </div>
 
@@ -327,9 +182,9 @@ footer{
     <div class="symbol">📦</div>
     <h3>Compress PDF</h3>
     <p>Reduce PDF size by converting pages into optimized images.</p>
-  <a class="tool-button" href="/pdf/compress-pdf/">
-  Open Tool →
-  </a>
+    <a class="tool-button" href="/pdf/compress-pdf/">
+      Open Tool →
+    </a>
   </div>
 
   <div class="tool-card">
@@ -337,25 +192,25 @@ footer{
     <h3>Merge PDF</h3>
     <p>Combine multiple PDF documents into one PDF file.</p>
     <a class="tool-button" href="/pdf/merge-pdf/">
-  Open Tool →
+      Open Tool →
     </a>
   </div>
 
   <div class="tool-card">
     <div class="symbol">✂️</div>
     <h3>Split PDF</h3>
-    <p>Extract the pages you need into a separate PDF.</p>
+    <p>Split large PDF documents into multiple separate files.</p>
     <a class="tool-button" href="/pdf/split-pdf/">
-  Open Tool →
+      Open Tool →
     </a>
   </div>
 
   <div class="tool-card">
     <div class="symbol">🔄</div>
     <h3>Rotate PDF</h3>
-    <p>Rotate all pages of your document by 90, 180 or 270 degrees.</p>
+    <p>Rotate all pages or selected pages of your PDF document.</p>
     <a class="tool-button" href="/pdf/rotate-pdf/">
-  Open Tool →
+      Open Tool →
     </a>
   </div>
 
@@ -364,248 +219,10 @@ footer{
     <h3>PDF to Images</h3>
     <p>Convert PDF pages into downloadable JPG or PNG images.</p>
     <a class="tool-button" href="/pdf/pdf-to-images/">
-  Open Tool →
+      Open Tool →
     </a>
   </div>
 
-  <div class="tool-card">
-    <div class="symbol">✍️</div>
-    <h3>Word Editor</h3>
-    <p>Edit extracted text and download it as a Word document.</p>
-    <a class="tool-button" href="/pdf/word-editor/">
-  Open Tool →
-    </a>
-  </div>
-
-</section>
-
-<!-- PDF TO WORD -->
-<section class="panel tool-panel" id="tool-word">
-  <h2>PDF to Word Converter</h2>
-  <p class="panel-description">
-    Extract readable text from your PDF and convert it into an editable
-    Microsoft Word (.docx) document.
-  </p>
-
-  <div class="upload">
-    <strong>Select your PDF file</strong>
-    <p>Choose a text-based PDF from your device.</p>
-    <input type="file" id="wordFile" accept=".pdf,application/pdf">
-  </div>
-
-  <div class="notice">
-    This converter extracts selectable text. It does not perform OCR on
-    scanned documents. Complex layouts, tables, columns and images may
-    not be preserved exactly.
-  </div>
-
-  <div class="field">
-    <label>Word document filename</label>
-    <input type="text" id="wordFilename" value="ToolNova-Document">
-  </div>
-
-  <div class="actions">
-    <button id="convertWord">Convert to Word & Download</button>
-  </div>
-  <div class="status" id="wordStatus" aria-live="polite"></div>
-</section>
-
-<!-- COMPRESS -->
-<section class="panel tool-panel" id="tool-compress">
-  <h2>Compress PDF</h2>
-  <p class="panel-description">
-    Create a smaller, image-based PDF using adjustable image quality.
-  </p>
-
-  <div class="upload">
-    <strong>Select your PDF file</strong>
-    <p>Choose a PDF to compress.</p>
-    <input type="file" id="compressFile" accept=".pdf,application/pdf">
-  </div>
-
-  <div class="field">
-    <label>Compression quality</label>
-    <select id="quality">
-      <option value="0.45">Smallest file - lower image quality</option>
-      <option value="0.60" selected>Balanced - recommended</option>
-      <option value="0.78">Better quality - larger file</option>
-    </select>
-  </div>
-
-  <div class="notice">
-    Important: This method converts every PDF page into an image.
-    Text will no longer be selectable or searchable, and image quality
-    may decrease. It may not reduce every PDF's size. Keep your original
-    file as a backup.
-  </div>
-
-  <div class="actions">
-    <button id="compressBtn">Compress & Download</button>
-  </div>
-  <div class="status" id="compressStatus" aria-live="polite"></div>
-</section>
-
-<!-- MERGE -->
-<section class="panel tool-panel" id="tool-merge">
-  <h2>Merge PDF Files</h2>
-  <p class="panel-description">
-    Select two or more PDF documents. They will be combined in the
-    order in which you select them.
-  </p>
-
-  <div class="upload">
-    <strong>Select multiple PDF files</strong>
-    <p>Select at least two PDF documents.</p>
-    <input type="file" id="mergeFiles" accept=".pdf,application/pdf" multiple>
-  </div>
-
-  <div class="field">
-    <label>Output filename</label>
-    <input type="text" id="mergeFilename" value="ToolNova-Merged">
-  </div>
-
-  <div class="actions">
-    <button id="mergeBtn">Merge & Download</button>
-  </div>
-  <div class="status" id="mergeStatus" aria-live="polite"></div>
-</section>
-
-<!-- SPLIT -->
-<section class="panel tool-panel" id="tool-split">
-  <h2>Split PDF / Extract Pages</h2>
-  <p class="panel-description">
-    Select specific pages and save them as a new PDF.
-  </p>
-
-  <div class="upload">
-    <strong>Select your PDF file</strong>
-    <input type="file" id="splitFile" accept=".pdf,application/pdf">
-  </div>
-
-  <div class="field">
-    <label>Pages to extract</label>
-    <input type="text" id="pageRange" placeholder="Example: 1, 3, 5-8">
-    <div class="page-range-example">
-      Examples: 1-5 &nbsp; | &nbsp; 1,3,5 &nbsp; | &nbsp; 2-4,7,9-11
-    </div>
-  </div>
-
-  <div class="field">
-    <label>Output filename</label>
-    <input type="text" id="splitFilename" value="ToolNova-Extracted">
-  </div>
-
-  <div class="actions">
-    <button id="splitBtn">Extract Pages & Download</button>
-  </div>
-  <div class="status" id="splitStatus" aria-live="polite"></div>
-</section>
-
-<!-- ROTATE -->
-<section class="panel tool-panel" id="tool-rotate">
-  <h2>Rotate PDF</h2>
-  <p class="panel-description">
-    Rotate every page in your PDF and download the updated document.
-  </p>
-
-  <div class="upload">
-    <strong>Select your PDF file</strong>
-    <input type="file" id="rotateFile" accept=".pdf,application/pdf">
-  </div>
-
-  <div class="field">
-    <label>Rotation angle</label>
-    <select id="rotation">
-      <option value="90">90° clockwise</option>
-      <option value="180">180°</option>
-      <option value="270">270° clockwise</option>
-    </select>
-  </div>
-
-  <div class="field">
-    <label>Output filename</label>
-    <input type="text" id="rotateFilename" value="ToolNova-Rotated">
-  </div>
-
-  <div class="actions">
-    <button id="rotateBtn">Rotate & Download</button>
-  </div>
-  <div class="status" id="rotateStatus" aria-live="polite"></div>
-</section>
-
-<!-- PDF TO IMAGES -->
-<section class="panel tool-panel" id="tool-images">
-  <h2>PDF to JPG / PNG</h2>
-  <p class="panel-description">
-    Convert each PDF page into a separate image and download it.
-  </p>
-
-  <div class="upload">
-    <strong>Select your PDF file</strong>
-    <input type="file" id="imageFile" accept=".pdf,application/pdf">
-  </div>
-
-  <div class="field">
-    <label>Image format</label>
-    <select id="imageFormat">
-      <option value="image/jpeg">JPG</option>
-      <option value="image/png">PNG</option>
-    </select>
-  </div>
-
-  <div class="field">
-    <label>Image resolution</label>
-    <select id="imageScale">
-      <option value="1">Standard</option>
-      <option value="1.5" selected>High</option>
-      <option value="2">Very High</option>
-    </select>
-  </div>
-
-  <div class="notice">
-    Each page is downloaded separately. Large documents and high
-    resolutions may require significant memory on mobile devices.
-  </div>
-
-  <div class="actions">
-    <button id="imagesBtn">Convert Pages to Images</button>
-  </div>
-  <div class="status" id="imagesStatus" aria-live="polite"></div>
-</section>
-
-<!-- WORD EDITOR -->
-<section class="panel tool-panel" id="tool-editor">
-  <h2>Online Word Editor</h2>
-  <p class="panel-description">
-    Write or edit text in your browser and download it as a Word document.
-    You can also load text extracted using the PDF to Word tool.
-  </p>
-
-  <div class="actions" style="margin-top:0;margin-bottom:15px">
-    <button class="secondary" id="editorBold"><b>B</b></button>
-    <button class="secondary" id="editorItalic"><i>I</i></button>
-    <button class="secondary" id="editorUnderline"><u>U</u></button>
-    <button class="secondary" id="editorBullet">• List</button>
-    <button class="secondary" id="editorUndo">Undo</button>
-  </div>
-
-  <div id="wordEditor" contenteditable="true" spellcheck="true">
-    <h2>My Document</h2>
-    <p>Start writing your document here...</p>
-  </div>
-
-  <div class="field">
-    <label>Word document filename</label>
-    <input type="text" id="editorFilename" value="My-Document">
-  </div>
-
-  <div class="actions">
-    <button id="downloadDocx">Download Word (.docx)</button>
-    <button class="secondary" id="downloadText">Download Text (.txt)</button>
-    <button class="light" id="clearEditor">Clear Document</button>
-  </div>
-
-  <div class="status" id="editorStatus" aria-live="polite"></div>
 </section>
 
 </main>
@@ -614,242 +231,5 @@ footer{
   © 2026 ToolNova. Making digital tasks easier.
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
-
-<script type="module">
-import * as pdfjsLib from
-'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.mjs';
-
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.mjs';
-
-const $ = id => document.getElementById(id);
-
-const PDFLib = window.PDFLib;
-
-function setStatus(id,message,type=''){
-  const el = $(id);
-  el.textContent = message;
-  el.className = 'status ' + type;
-}
-
-function cleanName(value, fallback){
-  let name = (value || '').trim()
-    .replace(/\.pdf$/i,'')
-    .replace(/\.docx$/i,'')
-    .replace(/[\\/:*?"<>|]/g,'-')
-    .slice(0,100);
-
-  return name || fallback;
-}
-
-function downloadBlob(blob,filename){
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),10000);
-}
-
-function isPdf(file){
-  return file &&
-    (file.type === 'application/pdf' ||
-     file.name.toLowerCase().endsWith('.pdf'));
-}
-
-async function loadPdf(file){
-  if(!isPdf(file)){
-    throw new Error('Please select a valid PDF file.');
-  }
-
-  const data = new Uint8Array(await file.arrayBuffer());
-
-  const task = pdfjsLib.getDocument({
-    data,
-    maxImageSize: 4096 * 4096
-  });
-
-  return await task.promise;
-}
-
-function savePdfBytes(bytes,filename){
-  const blob = new Blob([bytes],{type:'application/pdf'});
-  downloadBlob(blob,filename);
-}
-
-function getDocx(){
-  if(!window.docx){
-    throw new Error('Word document library could not load. Refresh the page and try again.');
-  }
-  return window.docx;
-}
-
-function textToDocxBlob(text){
-  const {
-    Document,
-    Packer,
-    Paragraph,
-    TextRun
-  } = getDocx();
-
-  const lines = text.split(/\r?\n/);
-
-  const paragraphs = lines.map(line =>
-    new Paragraph({
-      children:[new TextRun(line || ' ')]
-    })
-  );
-
-  const doc = new Document({
-    sections:[{
-      properties:{},
-      children:paragraphs
-    }]
-  });
-
-  return Packer.toBlob(doc);
-}
-
-function parsePageRange(value,total){
-  const pages = new Set();
-  const parts = value.split(',').map(x=>x.trim()).filter(Boolean);
-
-  if(!parts.length){
-    throw new Error('Enter the page numbers you want to extract.');
-  }
-
-  for(const part of parts){
-    if(/^\d+$/.test(part)){
-      const n = Number(part);
-      if(n<1 || n>total)throw new Error('Page ' + n + ' does not exist.');
-      pages.add(n-1);
-      continue;
-    }
-
-    const match = part.match(/^(\d+)\s*-\s*(\d+)$/);
-
-    if(!match){
-      throw new Error('Invalid page range. Example: 1, 3, 5-8');
-    }
-
-    const start = Number(match[1]);
-    const end = Number(match[2]);
-
-    if(start<1 || end>total || start>end){
-      throw new Error('Invalid page range. This PDF has ' + total + ' pages.');
-    }
-
-    for(let n=start;n<=end;n++){
-      pages.add(n-1);
-    }
-  }
-
-  return [...pages].sort((a,b)=>a-b);
-}
-
-/* TOOL NAVIGATION */
-
-window.showTool = function(name){
-  document.querySelectorAll('.tool-panel').forEach(panel=>{
-    panel.classList.remove('active');
-  });
-
-  const selected = $('tool-' + name);
-
-  if(selected){
-    selected.classList.add('active');
-    selected.scrollIntoView({behavior:'smooth',block:'start'});
-  }
-};
-
-/* PDF TO WORD */
-
-$('convertWord').addEventListener('click',async()=>{
-  const file = $('wordFile').files[0];
-
-  if(!file){
-    setStatus('wordStatus','Please select a PDF first.','error');
-    return;
-  }
-
-  const btn = $('convertWord');
-  btn.disabled = true;
-
-  try{
-    setStatus('wordStatus','Reading PDF pages...');
-
-    const pdf = await loadPdf(file);
-    let extracted = '';
-
-    for(let i=1;i<=pdf.numPages;i++){
-      setStatus('wordStatus','Extracting text from page ' + i + ' of ' + pdf.numPages + '...');
-
-      const page = await pdf.getPage(i);
-      const content = await page.getTextContent();
-
-      let previousY = null;
-      let line = '';
-
-      for(const item of content.items){
-        if(!item.str)continue;
-
-        const y = item.transform ? item.transform[5] : null;
-
-        if(previousY !== null && y !== null &&
-           Math.abs(y-previousY)>3){
-          extracted += line.trim() + '\n';
-          line = '';
-        }
-
-        line += item.str + ' ';
-        previousY = y;
-
-        if(item.hasEOL){
-          extracted += line.trim() + '\n';
-          line = '';
-          previousY = null;
-        }
-      }
-
-      if(line.trim())extracted += line.trim() + '\n';
-
-      extracted += '\n';
-    }
-
-    if(!extracted.trim()){
-      throw new Error('No selectable text was found. This may be a scanned PDF. OCR is not available in this version.');
-    }
-
-    const blob = await textToDocxBlob(extracted);
-
-    const filename = cleanName(
-      $('wordFilename').value,
-      'ToolNova-Document'
-    );
-
-    downloadBlob(blob,filename + '.docx');
-
-    setStatus(
-      'wordStatus',
-      'Conversion complete. Your Word document has been downloaded. You can also edit the extracted text in the Word Editor below.',
-      'success'
-    );
-
-    $('wordEditor').innerText = extracted;
-    $('editorFilename').value = filename;
-
-  }catch(error){
-    console.error(error);
-    setStatus('wordStatus',error.message || 'Conversion failed.','error');
-  }finally{
-    btn.disabled = false;
-  }
-});
-
-/* COMPRESS PDF */
-
-$('compre
+</body>
+</html>
