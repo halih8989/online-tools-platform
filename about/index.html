@@ -1,38 +1,821 @@
-About 1TooL
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-Everything you need. One place.
+  <title>About Us | 1TooL — Everything You Need. One Place.</title>
+  <meta name="description" content="Learn about 1TooL, our mission, and our goal to make everyday digital tasks simpler with free and easy-to-use online tools.">
+  <meta name="theme-color" content="#080E1D">
 
-Welcome to 1TooL, your convenient destination for free online tools designed to make everyday digital tasks easier, faster, and more accessible.
+  <link rel="canonical" href="https://online-tools-platform-two.vercel.app/about/">
 
-We believe that useful digital tools should be simple to use and available to everyone. That's why we're building a platform where users can access practical tools without dealing with unnecessary complexity.
+  <meta property="og:title" content="About Us | 1TooL">
+  <meta property="og:description" content="Discover 1TooL and our mission to make everyday digital tasks easier.">
+  <meta property="og:url" content="https://online-tools-platform-two.vercel.app/about/">
+  <meta property="og:type" content="website">
 
-Our Mission
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-Our mission is to simplify everyday online tasks by bringing useful digital tools together in one easy-to-access platform.
+  <script>
+    const savedTheme = localStorage.getItem("1tool-theme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  </script>
 
-Whether you need to work with text, format JSON, calculate reading time, or manage PDF documents, 1TooL aims to make these tasks straightforward.
+  <style>
+    :root {
+      --bg: #080E1D;
+      --surface: #101827;
+      --surface2: #14233B;
+      --text: #F8FAFC;
+      --muted: #AAB8D0;
+      --line: #263B5B;
+      --blue: #38BDF8;
+      --purple: #8B5CF6;
+      --header: rgba(8,14,29,.94);
+      --footer: #060B16;
+      --shadow: 0 15px 45px rgba(0,0,0,.22);
+    }
 
-What We Offer
+    html[data-theme="light"] {
+      --bg: #F5F8FF;
+      --surface: #FFFFFF;
+      --surface2: #EDF3FF;
+      --text: #101827;
+      --muted: #64748B;
+      --line: #DCE5F2;
+      --header: rgba(245,248,255,.94);
+      --footer: #EAF0FA;
+      --shadow: 0 15px 40px rgba(30,50,90,.08);
+    }
 
-1TooL provides a growing collection of online utilities, including:
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-- Text Tools: Word Counter, Case Converter, Remove Extra Spaces, and Text Copy Tool.
-- Developer Tools: JSON Formatter and other useful utilities.
-- PDF Tools: Tools designed to help users work with PDF documents.
-- More Tools: We aim to introduce additional categories and features over time.
+    html {
+      scroll-behavior: smooth;
+    }
 
-Our Approach
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
 
-We focus on three important principles:
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-- Simplicity: Easy-to-understand tools with straightforward interfaces.
-- Accessibility: Useful tools available online without unnecessary barriers.
-- Continuous Improvement: Regular improvements and new tools based on user needs.
+    button {
+      font: inherit;
+    }
 
-Our Vision
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
 
-We want 1TooL to become a reliable online destination where students, professionals, developers, creators, and everyday internet users can find useful tools in one place.
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
 
-Thank you for being part of our journey.
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
 
-1TooL — Everything You Need. One Place.
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+    }
+
+    .logo span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--blue);
+    }
+
+    .theme-toggle {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--blue);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 105px 0 85px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(56,189,248,.13), transparent 40%),
+        radial-gradient(ellipse at 80% 20%, rgba(139,92,246,.15), transparent 40%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 15px;
+      border: 1px solid rgba(56,189,248,.3);
+      background: rgba(56,189,248,.08);
+      color: var(--blue);
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1.12;
+      letter-spacing: -2.8px;
+      font-weight: 900;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 24px auto 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    /* Main content */
+    .section {
+      padding: 85px 0;
+    }
+
+    .section-label {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section h2 {
+      font-size: clamp(28px, 4vw, 39px);
+      line-height: 1.25;
+      letter-spacing: -1.3px;
+      margin-bottom: 20px;
+    }
+
+    .section p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 17px;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .intro-card {
+      padding: 35px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-card::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      right: -70px;
+      top: -80px;
+      background: var(--purple);
+      filter: blur(90px);
+      opacity: .2;
+    }
+
+    .brand-symbol {
+      width: 65px;
+      height: 65px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: white;
+      font-size: 30px;
+      font-weight: 900;
+      margin-bottom: 25px;
+    }
+
+    .intro-card h3 {
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .intro-card p {
+      margin: 0;
+    }
+
+    /* Mission and vision */
+    .mission-section {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .center-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 45px;
+    }
+
+    .center-heading p {
+      margin-top: 12px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .info-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 30px;
+      transition: transform .25s, border-color .25s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--blue);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(56,189,248,.1);
+      color: var(--blue);
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .info-card h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      font-size: 14px;
+      margin: 0;
+    }
+
+    /* Tools */
+    .tools-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .tool-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .tool-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .tool-item span {
+      font-size: 21px;
+    }
+
+    .tool-item strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .tool-item small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 65px 30px;
+      border-radius: 24px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(56,189,248,.18), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(139,92,246,.2), transparent 40%),
+        var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .cta h2 {
+      font-size: clamp(27px, 4vw, 38px);
+      margin-bottom: 13px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 25px;
+    }
+
+    .primary-btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 11px;
+      background: linear-gradient(100deg, #0EA5E9, #7C3AED);
+      color: white;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform .2s;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--footer);
+      border-top: 1px solid var(--line);
+      padding: 55px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 35px;
+      padding-bottom: 35px;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 290px;
+      margin-top: 13px;
+    }
+
+    .footer-column h4 {
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    .footer-column a {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 11px;
+      transition: color .2s;
+    }
+
+    .footer-column a:hover {
+      color: var(--blue);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Mobile */
+    @media(max-width: 850px) {
+      .intro-grid,
+      .tools-panel {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .nav {
+        min-height: 66px;
+      }
+
+      .nav-links {
+        gap: 13px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .nav-links a:nth-child(2),
+      .nav-links a:nth-child(3) {
+        display: none;
+      }
+
+      .theme-toggle {
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 75px 0 65px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-card {
+        padding: 25px;
+      }
+
+      .footer-grid {
+        gap: 28px 18px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">1<span>TooL</span></a>
+
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#tools">Tools</a>
+        <a href="/pdf/">PDF Tools</a>
+        <a href="/about/" class="active">About</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button">
+        ☀️ Light
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Get to know us</span>
+
+        <h1>
+          Everything You Need.<br>
+          <span class="gradient">One Place.</span>
+        </h1>
+
+        <p>
+          Making everyday digital tasks simpler, faster, and more accessible
+          through easy-to-use online tools.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container intro-grid">
+
+        <div>
+          <div class="section-label">Who We Are</div>
+
+          <h2>A simpler way to get everyday tasks done.</h2>
+
+          <p>
+            1TooL is an online tools platform built around one simple idea:
+            useful digital tools should be easy to find and easy to use.
+          </p>
+
+          <p>
+            Whether you need to work with text, format JSON, calculate
+            reading time, or manage PDF documents, our goal is to bring
+            practical tools together in one convenient place.
+          </p>
+
+          <p>
+            We are continuously working to improve the platform and make
+            everyday online tasks more straightforward for everyone.
+          </p>
+        </div>
+
+        <div class="intro-card">
+          <div class="brand-symbol">1</div>
+
+          <h3>Welcome to 1TooL</h3>
+
+          <p>
+            One platform. Useful tools. Less hassle.
+            Our focus is on simplicity, accessibility, and a better
+            experience for everyday digital tasks.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section mission-section">
+      <div class="container">
+
+        <div class="center-heading">
+          <div class="section-label">Our Purpose</div>
+          <h2>What drives 1TooL?</h2>
+          <p>
+            We believe useful online tools should not be complicated.
+            Every feature should have a clear purpose and be simple to use.
+          </p>
+        </div>
+
+        <div class="cards">
+
+          <div class="info-card">
+            <div class="card-icon">🎯</div>
+            <h3>Our Mission</h3>
+            <p>
+              To make everyday digital tasks easier by bringing practical
+              and accessible online tools together on one platform.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="card-icon">🔭</div>
+            <h3>Our Vision</h3>
+            <p>
+              To grow into a useful digital destination where people can
+              find simple solutions for their everyday online needs.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="card-icon">💡</div>
+            <h3>Our Approach</h3>
+            <p>
+              We focus on straightforward design, practical functionality,
+              and continuous improvements to the user experience.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container tools-panel">
+
+        <div>
+          <div class="section-label">What We Offer</div>
+
+          <h2>Useful tools for everyday work.</h2>
+
+          <p>
+            1TooL brings together practical utilities designed to help
+            with common digital tasks without unnecessary complexity.
+          </p>
+
+          <p>
+            Our current collection includes text utilities, JSON
+            formatting, reading time calculation, and a dedicated
+            PDF workspace.
+          </p>
+
+          <p>
+            We also plan to expand into more useful categories as
+            the platform develops.
+          </p>
+
+          <a href="/#tools" class="primary-btn">Explore Our Tools</a>
+        </div>
+
+        <div class="tool-list">
+
+          <div class="tool-item">
+            <span>📝</span>
+            <div>
+              <strong>Text Tools</strong>
+              <small>Count, convert, clean, and copy text.</small>
+            </div>
+          </div>
+
+          <div class="tool-item">
+            <span>⌨️</span>
+            <div>
+              <strong>JSON Formatter</strong>
+              <small>Format and organize JSON data.</small>
+            </div>
+          </div>
+
+          <div class="tool-item">
+            <span>📖</span>
+            <div>
+              <strong>Reading Time</strong>
+              <small>Estimate how long text takes to read.</small>
+            </div>
+          </div>
+
+          <div class="tool-item">
+            <span>📄</span>
+            <div>
+              <strong>PDF Workspace</strong>
+              <small>Access our dedicated PDF tools area.</small>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta">
+
+          <div class="section-label">Get Started</div>
+
+          <h2>Make your next task a little easier.</h2>
+
+          <p>
+            Explore the available tools and discover a simpler way
+            to handle everyday digital tasks.
+          </p>
+
+          <a href="/" class="primary-btn">Explore 1TooL</a>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="/" class="logo">1<span>TooL</span></a>
+
+          <p>
+            Everything you need. One place.
+            Simple and useful online tools for everyday digital tasks.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <a href="/">Home</a>
+          <a href="/#tools">All Tools</a>
+          <a href="/pdf/">PDF Workspace</a>
+          <a href="/about/">About Us</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Popular Tools</h4>
+          <a href="/#tools">Word Counter</a>
+          <a href="/#tools">Case Converter</a>
+          <a href="/#tools">JSON Formatter</a>
+          <a href="/#tools">Reading Time</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Company & Legal</h4>
+          <a href="/about/">About Us</a>
+          <a href="/contact/">Contact Us</a>
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/terms/">Terms & Conditions</a>
+          <a href="/disclaimer/">Disclaimer</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> 1TooL. All rights reserved.</span>
+        <span>Everything you need. One place.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("1tool-theme", theme);
+
+      themeToggle.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+
+      themeColor.setAttribute(
+        "content",
+        theme === "dark" ? "#080E1D" : "#F5F8FF"
+      );
+    }
+
+    applyTheme(root.getAttribute("data-theme") || "dark");
+
+    themeToggle.addEventListener("click", () => {
+      const currentTheme = root.getAttribute("data-theme");
+      applyTheme(currentTheme === "dark" ? "light" : "dark");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
