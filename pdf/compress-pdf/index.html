@@ -364,8 +364,8 @@ $('compressBtn').addEventListener('click',async()=>{
       data:sourceBytes
     }).promise;
 
-    if(pdf.numPages>100){
-      throw new Error('Maximum 100 pages allowed per conversion.');
+    if(pdf.numPages>1000){
+      throw new Error('Maximum 1000 pages allowed per conversion.');
     }
 
     const output=await PDFLib.PDFDocument.create();
