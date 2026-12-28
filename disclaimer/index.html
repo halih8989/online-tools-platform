@@ -1,1 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>Disclaimer | 1TooL</title>
+  <meta name="description" content="Read the 1TooL Disclaimer to understand the limitations of our online tools, accuracy of results, user responsibilities, and third-party services.">
+  <meta name="theme-color" content="#080E1D">
+
+  <link rel="canonical" href="https://online-tools-platform-two.vercel.app/disclaimer/">
+
+  <meta property="og:title" content="Disclaimer | 1TooL">
+  <meta property="og:description" content="Important information about using 1TooL online tools, their limitations, and your responsibilities.">
+  <meta property="og:url" content="https://online-tools-platform-two.vercel.app/disclaimer/">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    const savedTheme = localStorage.getItem("1tool-theme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  </script>
+
+  <style>
+    :root {
+      --bg: #080E1D;
+      --surface: #101827;
+      --surface2: #14233B;
+      --text: #F8FAFC;
+      --muted: #AAB8D0;
+      --line: #263B5B;
+      --blue: #38BDF8;
+      --purple: #8B5CF6;
+      --header: rgba(8,14,29,.94);
+      --footer: #060B16;
+      --shadow: 0 15px 45px rgba(0,0,0,.22);
+    }
+
+    html[data-theme="light"] {
+      --bg: #F5F8FF;
+      --surface: #FFFFFF;
+      --surface2: #EDF3FF;
+      --text: #101827;
+      --muted: #64748B;
+      --line: #DCE5F2;
+      --header: rgba(245,248,255,.94);
+      --footer: #EAF0FA;
+      --shadow: 0 15px 40px rgba(30,50,90,.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+    }
+
+    .logo span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .theme-toggle {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--blue);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 85px 0 70px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(56,189,248,.13), transparent 40%),
+        radial-gradient(ellipse at 80% 20%, rgba(139,92,246,.15), transparent 40%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 15px;
+      border: 1px solid rgba(56,189,248,.3);
+      background: rgba(56,189,248,.08);
+      color: var(--blue);
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      line-height: 1.15;
+      letter-spacing: -2px;
+      font-weight: 900;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .updated {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Disclaimer content */
+    .disclaimer-section {
+      padding: 65px 0 90px;
+    }
+
+    .disclaimer-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 35px;
+      align-items: start;
+    }
+
+    .page-nav {
+      position: sticky;
+      top: 100px;
+      padding: 23px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .page-nav h3 {
+      font-size: 15px;
+      margin-bottom: 15px;
+    }
+
+    .page-nav a {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      transition: color .2s;
+    }
+
+    .page-nav a:last-child {
+      border-bottom: none;
+    }
+
+    .page-nav a:hover {
+      color: var(--blue);
+    }
+
+    .disclaimer-content {
+      min-width: 0;
+      padding: 35px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro {
+      padding-bottom: 25px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .disclaimer-block {
+      scroll-margin-top: 100px;
+      margin-bottom: 30px;
+    }
+
+    .disclaimer-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .disclaimer-block h2 {
+      font-size: 19px;
+      margin-bottom: 12px;
+      letter-spacing: -.4px;
+    }
+
+    .disclaimer-block p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .disclaimer-block ul {
+      padding-left: 21px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .disclaimer-block li {
+      padding-left: 4px;
+      margin-bottom: 8px;
+    }
+
+    .disclaimer-block a {
+      color: var(--blue);
+      overflow-wrap: anywhere;
+    }
+
+    .notice {
+      padding: 20px;
+      background: rgba(56,189,248,.07);
+      border: 1px solid rgba(56,189,248,.2);
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    .notice h2 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .notice p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--footer);
+      border-top: 1px solid var(--line);
+      padding: 55px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 35px;
+      padding-bottom: 35px;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 290px;
+      margin-top: 13px;
+    }
+
+    .footer-column h4 {
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    .footer-column a {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 11px;
+      transition: color .2s;
+    }
+
+    .footer-column a:hover {
+      color: var(--blue);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Mobile */
+    @media(max-width: 850px) {
+      .disclaimer-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .page-nav {
+        position: static;
+      }
+
+      .page-nav div {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 15px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .nav {
+        min-height: 66px;
+      }
+
+      .nav-links {
+        gap: 13px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .nav-links a:nth-child(2),
+      .nav-links a:nth-child(3) {
+        display: none;
+      }
+
+      .theme-toggle {
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 65px 0 55px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .disclaimer-section {
+        padding: 45px 0 60px;
+      }
+
+      .disclaimer-content {
+        padding: 23px;
+      }
+
+      .page-nav {
+        padding: 18px;
+      }
+
+      .page-nav div {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-grid {
+        gap: 28px 18px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">1<span>TooL</span></a>
+
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#tools">Tools</a>
+        <a href="/pdf/">PDF Tools</a>
+        <a href="/about/">About</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button">
+        ☀️ Light
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Important Information</span>
+
+        <h1>
+          Website <span class="gradient">Disclaimer.</span>
+        </h1>
+
+        <p>
+          Important information about the tools, content, and services
+          provided by 1TooL. Please read this disclaimer before
+          relying on any information or results from our website.
+        </p>
+
+        <div class="updated">
+          Last Updated: December 29, 2026
+        </div>
+      </div>
+    </section>
+
+    <section class="disclaimer-section">
+      <div class="container disclaimer-layout">
+
+        <aside class="page-nav">
+          <h3>On This Page</h3>
+
+          <div>
+            <a href="#general">General Information</a>
+            <a href="#accuracy">Accuracy of Results</a>
+            <a href="#professional">No Professional Advice</a>
+            <a href="#user-content">User Content</a>
+            <a href="#data">Data and Privacy</a>
+            <a href="#availability">Service Availability</a>
+            <a href="#external">External Links</a>
+            <a href="#advertising">Advertising</a>
+            <a href="#liability">Limitation of Liability</a>
+            <a href="#consent">Your Consent</a>
+            <a href="#updates">Updates to Disclaimer</a>
+            <a href="#contact">Contact Us</a>
+          </div>
+        </aside>
+
+        <article class="disclaimer-content">
+
+          <div class="intro" id="general">
+            <p>
+              Welcome to 1TooL. This Disclaimer applies to your
+              use of our website, online tools, features, and
+              published information.
+            </p>
+
+            <p>
+              By accessing or using 1TooL, you acknowledge that
+              you have read and understood this Disclaimer.
+              If you do not agree with it, please discontinue
+              using the website.
+            </p>
+          </div>
+
+          <div class="notice">
+            <h2>Important Notice</h2>
+            <p>
+              1TooL provides general-purpose digital utilities.
+              Results should be reviewed and independently verified
+              before being used for important decisions or
+              professional purposes.
+            </p>
+          </div>
+
+          <section class="disclaimer-block" id="accuracy">
+            <h2>1. Accuracy of Information and Results</h2>
+
+            <p>
+              We aim to provide useful tools and information,
+              but we do not guarantee that every result, calculation,
+              conversion, formatting operation, or piece of content
+              will always be accurate, complete, or error-free.
+            </p>
+
+            <p>
+              Results may vary depending on the input provided,
+              browser environment, file format, tool functionality,
+              and other technical factors.
+            </p>
+
+            <p>
+              You are responsible for checking the accuracy and
+              suitability of any output before relying on it.
+            </p>
+          </section>
+
+          <section class="disclaimer-block" id="professional">
+            <h2>2. No Professional Advice</h2>
+
+            <p>
+              The content and tools available on 1TooL are provided
+              for general informational and productivity purposes.
+              They do not constitute professional advice.
+            </p>
+
+            <p>
+              Nothing on this website should be treated as a
+              substitute for qualified advice in areas such as:
+            </p>
+
+            <ul>
+              <li>Legal matters and legal documentation.</li>
+              <li>Financial, accounting, or investment decisions.</li>
+              <li>Medical, healthcare, or other professional matters.</li>
+              <li>Technical, business, or security decisions requiring expert review.</li>
+            </ul>
+
+            <p>
+              Where professional guidance is needed, consult an
+              appropriately qualified professional.
+            </p>
+          </section>
+
+          <section class="disclaimer-block" id="user-content">
+            <h2>3. User Content and Responsibility</h2>
+
+            <p>
+              You are responsible for the text, files, documents,
+              and other content you enter, upload, or process
+              through our tools.
+            </p>
+
+            <ul>
+              <li>Make sure you have the right to use the content you provide.</li>
+              <li>Keep backups of important files and original documents.</li>
+              <li>Review processed files and generated results before use.</li>
+              <li>Do not use the tools for unlawful or harmful activities.</li>
+              <li>Do not submit information you are not authorized to share.</li>
+            </ul>
+
+            <p>
+              1TooL does not take responsibility for decisions
+              you make based on your own content or tool outputs.
+            </p>
+          </section>
+
+          <section class="disclaimer-block" id="data">
+            <h2>4. Data Processing and Privacy</h2>
+
+            <p>
+              Different tools may handle information in different
+              ways. Some text utilities may process input directly
+              in your browser, while other features, including
+              certain file-processing services, may operate differently.
+            </p>
+
+            <p>
+              Do not assume that every tool processes information
+              locally or that uploaded files are never transmitted
+              to another service.
+            </p>
+
+            <p>
+              Before using a tool with confidential, personal,
+              financial, or sensitive information, review its
+              functionality and our
+              <a href="/privacy-policy/">Privacy Policy</a>.
+            </p>
+          </section>
+
+          <section class="disclaimer-block" id="availability">
+            <h2>5. Website and Tool Availability</h2>
+
+            <p>
+              We make reasonable efforts to keep 1TooL accessible
+              and functional. However, we do not guarantee
+              uninterrupted access or continuous availability
+              of every feature.
+            </p>
+
+            <p>
+              Tools may occasionally become unavailable due to
+              maintenance, updates, technical problems, hosting
+              issues, or other circumstances.
+            </p>
+
+            <p>
+              Features and services may be modified, suspended,
+              or discontinued without prior notice where necessary.
+            </p>
+          </section>
+
+          <section class="disclaimer-block" id="external">
+            <h2>6. External Websites and Third-Party Services</h2>
+
+            <p>
+              Our website may contain links to external websites,
+              platforms, or services operated by third parties.
+            </p>
+
+            <p>
+              These links are provided for convenience or
+              additional information. We do not control and
+              are not responsible for the accuracy, availability,
+              security, or privacy practices of external websites.
+            </p>
+
+            <p>
+              Visiting or using third-party websites is at your
+              own discretion. We recommend reviewing their
+              applicable policies before using their services.
+            </p>
+          </section>
+
+          <section class="disclaimer-block" id="advertising">
+            <h2>7. Advertising and Sponsored Content</h2>
+
+            <p>
+              1TooL may display advertisements or sponsored content
+              through third-party advertising providers, including
+              Google or other advertising networks, if enabled.
+            </p>
+
+            <p>
+              Third-party advertisers may use cookies or similar
+              technologies according to their own policies and
+              applicable requirements.
+            </p>
+
+            <p>
+              The appearance of an advertisement does not
+              necessarily mean that 1TooL endorses or guarantees
+              the advertised product or service.
+            </p>
+          </section>
+
+          <section class="disclaimer-block" id="liability">
+            <h2>8. Limitation of Liability</h2>
+
+            <p>
+              To the extent permitted by applicable law, 1TooL
+              and its operator shall not be responsible for losses
+              or damages arising from:
+            </p>
+
+            <ul>
+              <li>Errors or inaccuracies in tool results.</li>
+              <li>Temporary website interruptions or service unavailability.</li>
+              <li>Loss, corruption, or inability to access files or information.</li>
+              <li>Reliance on information or outputs provided through the website.</li>
+              <li>Use of third-party websites or services linked from our platform.</li>
+            </ul>
+
+            <p>
+              Nothing in this Disclaimer excludes or limits
+              liability where such exclusion or limitation
+              is not permitted by applicable law.
+            </p>
+          </section>
+
+          <section class="disclaimer-block" id="consent">
+            <h2>9. Your Consent</h2>
+
+            <p>
+              By using 1TooL, you acknowledge this Disclaimer
+              and agree to use the website and its tools
+              responsibly.
+            </p>
+
+            <p>
+              If you do not agree with this Disclaimer,
+              you should stop using our website.
+            </p>
+          </section>
+
+          <section class="disclaimer-block" id="updates">
+            <h2>10. Updates to This Disclaimer</h2>
+
+            <p>
+              We may update or revise this Disclaimer when
+              our services, website features, or applicable
+              requirements change.
+            </p>
+
+            <p>
+              Any updated version will be published on this page
+              with a revised update date. We encourage visitors
+              to review this page periodically.
+            </p>
+          </section>
+
+          <section class="disclaimer-block" id="contact">
+            <h2>11. Contact Us</h2>
+
+            <p>
+              If you have any questions about this Disclaimer
+              or the use of 1TooL, you can contact us through
+              the following details:
+            </p>
+
+            <ul>
+              <li><strong>Contact Person:</strong> Software Engineer Hamid Ali</li>
+              <li><strong>Platform:</strong> 1TooL</li>
+              <li>
+                <strong>Email:</strong>
+                <a href="mailto:halih8989@gmail.com">halih8989@gmail.com</a>
+              </li>
+              <li>
+                <strong>Phone:</strong>
+                <a href="tel:+923295470021">+92 329 5470021</a>
+              </li>
+            </ul>
+          </section>
+
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="/" class="logo">1<span>TooL</span></a>
+
+          <p>
+            Everything you need. One place.
+            Simple and useful online tools for everyday digital tasks.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <a href="/">Home</a>
+          <a href="/#tools">All Tools</a>
+          <a href="/pdf/">PDF Workspace</a>
+          <a href="/about/">About Us</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Popular Tools</h4>
+          <a href="/#tools">Word Counter</a>
+          <a href="/#tools">Case Converter</a>
+          <a href="/#tools">JSON Formatter</a>
+          <a href="/#tools">Reading Time</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Company & Legal</h4>
+          <a href="/about/">About Us</a>
+          <a href="/contact/">Contact Us</a>
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/terms/">Terms & Conditions</a>
+          <a href="/disclaimer/">Disclaimer</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> 1TooL. All rights reserved.</span>
+        <span>Everything you need. One place.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("1tool-theme", theme);
+
+      themeToggle.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+
+      themeColor.setAttribute(
+        "content",
+        theme === "dark" ? "#080E1D" : "#F5F8FF"
+      );
+    }
+
+    applyTheme(root.getAttribute("data-theme") || "dark");
+
+    themeToggle.addEventListener("click", () => {
+      const currentTheme = root.getAttribute("data-theme");
+      applyTheme(currentTheme === "dark" ? "light" : "dark");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
