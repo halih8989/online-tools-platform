@@ -291,7 +291,7 @@ $('pdfFile').addEventListener('change',async()=>{
     return;
   }
 
-  if(file.size>100*1024*1024){
+  if(file.size>200*1024*1024){
     selectedFile=null;
     $('fileInfo').style.display='none';
     setStatus('File exceeds the 100 MB limit. Please select a smaller PDF.','error');
