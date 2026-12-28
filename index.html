@@ -1646,57 +1646,36 @@ const themeToggle = $('themeToggle');
 const themeIcon = $('themeIcon');
 const themeLabel = $('themeLabel');
 const themeColor = $('themeColor');
+// Theme ko badalna aur aglay theme ka button dikhana
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
 
-/* Ye function dark ya light theme screen par lagata hai. */
-function applyTheme(theme){
+  const isDark = theme === 'dark';
 
- const selected = theme === 'light' ? 'light' : 'dark';
+  $('themeIcon').textContent = isDark ? '☀️' : '🌙';
+  $('themeLabel').textContent = isDark ? 'Light Mode' : 'Dark Mode';
 
- root.setAttribute('data-theme',selected);
+  $('themeToggle').setAttribute(
+    'aria-label',
+    isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'
+  );
 
- const isLight = selected === 'light';
+  $('themeToggle').setAttribute(
+    'title',
+    isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'
+  );
 
- // Theme ke mutabiq button ka icon aur naam badlo.
- themeIcon.textContent = isLight ? '🌙' : '☀️';
- themeLabel.textContent = isLight ? 'Dark' : 'Light';
+  $('themeColor').content = isDark ? '#080E1D' : '#F5F7FB';
 
- // Screen reader ko bhi button ka naya maqsad batao.
- themeToggle.setAttribute(
-  'aria-label',
-  isLight ? 'Switch to dark theme' : 'Switch to light theme'
- );
-
- themeToggle.title = isLight
-  ? 'Switch to dark theme'
-  : 'Switch to light theme';
-
- // Browser tab ke rang ko bhi theme ke saath badlo.
- themeColor.content = isLight ? '#F5F8FD' : '#080E1D';
-
- // Visitor ki pasand agli visit ke liye save karo.
- try{
-  localStorage.setItem('1tool-theme',selected);
- }catch(error){
-  // Storage band ho to bhi current page par theme kaam karti rahegi.
- }
+  try {
+    localStorage.setItem('1tool-theme', theme);
+  } catch (error) {}
 }
 
-/* Pehle save ki hui theme hasil karo. */
-let savedTheme = 'dark';
-
-try{
- savedTheme = localStorage.getItem('1tool-theme') || 'dark';
-}catch(error){
- // Save ki hui theme na milay to dark theme istemal karo.
-}
-
-/* Page load hone par saved theme apply karo. */
-applyTheme(savedTheme);
-
-/* Button dabane par dark ko light aur light ko dark karo. */
-themeToggle.addEventListener('click',()=>{
- const current = root.getAttribute('data-theme');
- applyTheme(current === 'dark' ? 'light' : 'dark');
+// Button par click se theme badalna
+$('themeToggle').addEventListener('click', () => {
+  const currentTheme = document.documentElement.getAttribute('data-theme');
+  applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
 });
 
 
