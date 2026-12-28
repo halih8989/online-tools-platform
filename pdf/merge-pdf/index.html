@@ -185,6 +185,8 @@ const previewMessage = $("previewMessage");
 const pageIndicator = $("pageIndicator");
 const prevBtn = $("prevBtn");
 const nextBtn = $("nextBtn");
+const pageInput = $("pageInput");
+const goPageBtn = $("goPageBtn");
 const downloadBtn = $("downloadBtn");
 
 let files = [];
@@ -460,7 +462,8 @@ async function renderPage(){
 
   pageIndicator.textContent=
    "Page "+currentPage+" / "+mergedPdf.numPages;
-
+pageInput.value = currentPage;
+pageInput.max = mergedPdf.numPages;
   prevBtn.disabled=currentPage<=1;
   nextBtn.disabled=currentPage>=mergedPdf.numPages;
 
@@ -483,6 +486,34 @@ nextBtn.addEventListener("click",()=>{
  currentPage++;
  renderPage();
 });
+ 
+function goToPage(){
+ if(!mergedPdf) return;
+
+ const requestedPage = Number(pageInput.value);
+
+ if(
+  !Number.isInteger(requestedPage) ||
+  requestedPage < 1 ||
+  requestedPage > mergedPdf.numPages
+ ){
+  alert("Enter a page number between 1 and " + mergedPdf.numPages);
+  pageInput.value = currentPage;
+  return;
+ }
+
+ currentPage = requestedPage;
+ renderPage();
+}
+
+goPageBtn.addEventListener("click",goToPage);
+
+pageInput.addEventListener("keydown",(event)=>{
+ if(event.key === "Enter"){
+  goToPage();
+ }
+});
+
 
 downloadBtn.addEventListener("click",()=>{
  if(!mergedBlob) return;
