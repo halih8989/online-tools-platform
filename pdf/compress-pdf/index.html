@@ -294,7 +294,7 @@ $('pdfFile').addEventListener('change',async()=>{
   if(file.size>200*1024*1024){
     selectedFile=null;
     $('fileInfo').style.display='none';
-    setStatus('File exceeds the 100 MB limit. Please select a smaller PDF.','error');
+    setStatus('File exceeds the 200 MB limit. Please select a smaller PDF.','error');
     return;
   }
 
@@ -307,10 +307,10 @@ $('pdfFile').addEventListener('change',async()=>{
 
     if(currentOperation!==operationId)return;
 
-    if(pages>100){
+    if(pages>300){
       selectedFile=null;
       $('compressBtn').disabled=true;
-      setStatus('This version supports up to 100 pages. Please split your PDF first.','error');
+      setStatus('This version supports up to 300 pages. Please split your PDF first.','error');
       return;
     }
 
