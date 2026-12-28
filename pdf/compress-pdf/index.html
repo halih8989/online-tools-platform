@@ -210,12 +210,6 @@ fileInput.addEventListener("change",async()=>{
     return;
   }
 
-  if(file.size > 100*1024*1024){
-    alert("Maximum supported file size is 100 MB.");
-    fileInput.value = "";
-    return;
-  }
-
   try{
     statusBox.textContent = "Reading PDF information...";
 
@@ -227,12 +221,7 @@ fileInput.addEventListener("change",async()=>{
     pageCount = pdf.numPages;
     await pdf.destroy();
 
-    if(pageCount > 1000){
-      alert("This version supports up to 1000 pages per PDF. Please use a smaller PDF.");
-      fileInput.value = "";
-      statusBox.textContent = "";
-      return;
-    }
+    
 
     selectedFile = file;
     originalBytes = bytes;
