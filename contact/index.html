@@ -1,1 +1,866 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contact Us | 1TooL — Get in Touch</title>
+  <meta name="description" content="Contact 1TooL for support, feedback, suggestions, bug reports, or business inquiries. Get in touch with Software Engineer Hamid Ali.">
+  <meta name="theme-color" content="#080E1D">
+
+  <link rel="canonical" href="https://online-tools-platform-two.vercel.app/contact/">
+
+  <meta property="og:title" content="Contact Us | 1TooL">
+  <meta property="og:description" content="Have a question, suggestion, or feedback? Get in touch with the 1TooL team.">
+  <meta property="og:url" content="https://online-tools-platform-two.vercel.app/contact/">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    const savedTheme = localStorage.getItem("1tool-theme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  </script>
+
+  <style>
+    :root {
+      --bg: #080E1D;
+      --surface: #101827;
+      --surface2: #14233B;
+      --text: #F8FAFC;
+      --muted: #AAB8D0;
+      --line: #263B5B;
+      --blue: #38BDF8;
+      --purple: #8B5CF6;
+      --header: rgba(8,14,29,.94);
+      --footer: #060B16;
+      --shadow: 0 15px 45px rgba(0,0,0,.22);
+    }
+
+    html[data-theme="light"] {
+      --bg: #F5F8FF;
+      --surface: #FFFFFF;
+      --surface2: #EDF3FF;
+      --text: #101827;
+      --muted: #64748B;
+      --line: #DCE5F2;
+      --header: rgba(245,248,255,.94);
+      --footer: #EAF0FA;
+      --shadow: 0 15px 40px rgba(30,50,90,.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+    }
+
+    .logo span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--blue);
+    }
+
+    .theme-toggle {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--blue);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 95px 0 75px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(56,189,248,.13), transparent 40%),
+        radial-gradient(ellipse at 80% 20%, rgba(139,92,246,.15), transparent 40%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 15px;
+      border: 1px solid rgba(56,189,248,.3);
+      background: rgba(56,189,248,.08);
+      color: var(--blue);
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 62px);
+      line-height: 1.15;
+      letter-spacing: -2.5px;
+      font-weight: 900;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 20px auto 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* Main section */
+    .contact-section {
+      padding: 75px 0 90px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 35px;
+      align-items: start;
+    }
+
+    .section-label {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .contact-info h2,
+    .form-card h2 {
+      font-size: 30px;
+      line-height: 1.3;
+      letter-spacing: -1px;
+      margin-bottom: 15px;
+    }
+
+    .description {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .info-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 19px;
+      margin-bottom: 15px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      transition: .2s;
+    }
+
+    .info-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .info-icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: rgba(56,189,248,.1);
+      font-size: 21px;
+    }
+
+    .info-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+
+    .info-card strong {
+      display: block;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .info-card a:hover {
+      color: var(--blue);
+    }
+
+    .contact-person {
+      margin-top: 25px;
+      padding: 22px;
+      border: 1px solid rgba(56,189,248,.25);
+      background: rgba(56,189,248,.06);
+      border-radius: 16px;
+    }
+
+    .contact-person small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .contact-person h3 {
+      font-size: 20px;
+      margin-top: 5px;
+    }
+
+    .contact-person p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    /* Contact form */
+    .form-card {
+      padding: 35px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-card > p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 19px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 13px 15px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      font-size: 14px;
+      transition: border-color .2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--blue);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--muted);
+      opacity: .7;
+    }
+
+    .form-group textarea {
+      min-height: 145px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px 20px;
+      background: linear-gradient(100deg, #0EA5E9, #7C3AED);
+      color: white;
+      border: none;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .2s, opacity .2s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      opacity: .95;
+    }
+
+    .form-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 14px;
+    }
+
+    /* FAQ */
+    .help-section {
+      padding: 65px 0;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+    }
+
+    .help-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .help-heading h2 {
+      font-size: 30px;
+    }
+
+    .help-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .help-card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 15px;
+    }
+
+    .help-card h3 {
+      font-size: 16px;
+      margin-bottom: 9px;
+    }
+
+    .help-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--footer);
+      border-top: 1px solid var(--line);
+      padding: 55px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 35px;
+      padding-bottom: 35px;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 290px;
+      margin-top: 13px;
+    }
+
+    .footer-column h4 {
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    .footer-column a {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 11px;
+      transition: color .2s;
+    }
+
+    .footer-column a:hover {
+      color: var(--blue);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Mobile */
+    @media(max-width: 850px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .help-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .nav {
+        min-height: 66px;
+      }
+
+      .nav-links {
+        gap: 13px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .nav-links a:nth-child(2),
+      .nav-links a:nth-child(3) {
+        display: none;
+      }
+
+      .theme-toggle {
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 70px 0 60px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      .contact-section {
+        padding: 55px 0 65px;
+      }
+
+      .form-card {
+        padding: 23px;
+      }
+
+      .contact-info h2,
+      .form-card h2 {
+        font-size: 26px;
+      }
+
+      .help-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        gap: 28px 18px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">1<span>TooL</span></a>
+
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#tools">Tools</a>
+        <a href="/pdf/">PDF Tools</a>
+        <a href="/about/">About</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button">
+        ☀️ Light
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">We're here to help</span>
+
+        <h1>
+          Let's Start a<br>
+          <span class="gradient">Conversation.</span>
+        </h1>
+
+        <p>
+          Have a question, suggestion, or feedback?
+          We'd love to hear from you. Get in touch with us.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <div class="container contact-grid">
+
+        <div class="contact-info">
+
+          <div class="section-label">Contact Information</div>
+
+          <h2>Get in touch with 1TooL.</h2>
+
+          <p class="description">
+            Whether you need help, want to report an issue, or have
+            an idea to improve the platform, feel free to contact us.
+          </p>
+
+          <div class="info-card">
+            <div class="info-icon">✉️</div>
+            <div>
+              <small>Email Address</small>
+              <strong>
+                <a href="mailto:halih8989@gmail.com">halih8989@gmail.com</a>
+              </strong>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">📞</div>
+            <div>
+              <small>Phone Number</small>
+              <strong>
+                <a href="tel:+923295470021">+92 329 5470021</a>
+              </strong>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">💬</div>
+            <div>
+              <small>WhatsApp</small>
+              <strong>
+                <a href="https://wa.me/923295470021" target="_blank" rel="noopener noreferrer">
+                  Chat with us on WhatsApp
+                </a>
+              </strong>
+            </div>
+          </div>
+
+          <div class="contact-person">
+            <small>Platform Contact</small>
+            <h3>Software Engineer Hamid Ali</h3>
+            <p>1TooL — Everything you need. One place.</p>
+          </div>
+
+        </div>
+
+        <div class="form-card">
+
+          <div class="section-label">Send a Message</div>
+
+          <h2>How can we help you?</h2>
+
+          <p>
+            Fill out the details below. Your email application
+            will open with your message ready to send.
+          </p>
+
+          <form id="contactForm">
+
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your full name"
+                required
+                maxlength="100"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email address"
+                required
+                maxlength="150"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <select id="subject" name="subject" required>
+                <option value="">Select a subject</option>
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Technical Support">Technical Support</option>
+                <option value="Bug Report">Bug Report</option>
+                <option value="Feedback or Suggestion">Feedback or Suggestion</option>
+                <option value="Business Inquiry">Business Inquiry</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Your Message</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Write your message here..."
+                required
+                maxlength="3000"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              Send Message →
+            </button>
+
+            <p class="form-note">
+              Your message will be prepared in your default email application.
+            </p>
+
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="help-section">
+      <div class="container">
+
+        <div class="help-heading">
+          <div class="section-label">How We Can Help</div>
+          <h2>We're listening.</h2>
+          <p>Here are some reasons you might want to contact us.</p>
+        </div>
+
+        <div class="help-grid">
+
+          <div class="help-card">
+            <h3>🛠️ Technical Support</h3>
+            <p>
+              Let us know if a tool is not working as expected
+              or if you experience a technical issue.
+            </p>
+          </div>
+
+          <div class="help-card">
+            <h3>💡 Suggestions</h3>
+            <p>
+              Have an idea for a new tool or feature?
+              Share your suggestions with us.
+            </p>
+          </div>
+
+          <div class="help-card">
+            <h3>🤝 Business Inquiries</h3>
+            <p>
+              Contact us regarding potential collaborations,
+              partnerships, or other business inquiries.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="/" class="logo">1<span>TooL</span></a>
+
+          <p>
+            Everything you need. One place.
+            Simple and useful online tools for everyday digital tasks.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <a href="/">Home</a>
+          <a href="/#tools">All Tools</a>
+          <a href="/pdf/">PDF Workspace</a>
+          <a href="/about/">About Us</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Popular Tools</h4>
+          <a href="/#tools">Word Counter</a>
+          <a href="/#tools">Case Converter</a>
+          <a href="/#tools">JSON Formatter</a>
+          <a href="/#tools">Reading Time</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Company & Legal</h4>
+          <a href="/about/">About Us</a>
+          <a href="/contact/">Contact Us</a>
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/terms/">Terms & Conditions</a>
+          <a href="/disclaimer/">Disclaimer</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> 1TooL. All rights reserved.</span>
+        <span>Everything you need. One place.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("1tool-theme", theme);
+
+      themeToggle.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+
+      themeColor.setAttribute(
+        "content",
+        theme === "dark" ? "#080E1D" : "#F5F8FF"
+      );
+    }
+
+    applyTheme(root.getAttribute("data-theme") || "dark");
+
+    themeToggle.addEventListener("click", () => {
+      const currentTheme = root.getAttribute("data-theme");
+      applyTheme(currentTheme === "dark" ? "light" : "dark");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const subject = document.getElementById("subject").value;
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !subject || !message) {
+        alert("Please complete all fields.");
+        return;
+      }
+
+      const emailSubject = encodeURIComponent("1TooL Contact: " + subject);
+
+      const emailBody = encodeURIComponent(
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n\n" +
+        "Message:\n" + message
+      );
+
+      window.location.href =
+        "mailto:halih8989@gmail.com?subject=" +
+        emailSubject + "&body=" + emailBody;
+    });
+  </script>
+
+</body>
+</html>
