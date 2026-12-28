@@ -253,10 +253,11 @@ function canvasToJpeg(canvas,quality){
 }
 
 async function createCompressedPdf(level,levelIndex){
-  const source = await pdfjsLib.getDocument({
-    data:new Uint8Array(originalBytes)
-  }).promise;
+  const freshBytes = await selectedFile.arrayBuffer();
 
+const source = await pdfjsLib.getDocument({
+  data: new Uint8Array(freshBytes)
+}).promise;
   const output = await PDFLib.PDFDocument.create();
 
   for(let pageNumber=1;pageNumber<=source.numPages;pageNumber++){
