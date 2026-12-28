@@ -5,485 +5,612 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Compress PDF - ToolNova</title>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#68758b;--primary:#5b55e7;--border:#e4e8f0;--green:#13865c}
 *{box-sizing:border-box}
-body{margin:0;background:#f5f7fb;color:#172033;font-family:Arial,sans-serif}
-header{background:#101a35;color:white;padding:19px 6%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:800}
-header a{color:white;text-decoration:none;font-weight:bold;font-size:14px}
-main{max-width:900px;margin:35px auto;padding:0 16px}
-.card{background:white;border:1px solid #e5e9f2;border-radius:16px;padding:23px;margin-bottom:18px;box-shadow:0 5px 20px #18203308}
-h1{font-size:29px;margin:0 0 10px}
-h2{font-size:20px;margin:0 0 13px}
-p{line-height:1.6}
-.muted{color:#697386}
-.upload{border:2px dashed #aebbd2;border-radius:13px;padding:30px 15px;text-align:center;background:#fafcff}
-.upload input{max-width:100%;margin-top:15px}
-.info{display:none;background:#eef5ff;padding:15px;border-radius:10px;margin-top:15px;line-height:1.9;overflow-wrap:anywhere}
-.primary{width:100%;background:#315bea;color:white;padding:15px;border:0;border-radius:10px;font-size:16px;font-weight:700;margin-top:18px;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-.progress{height:10px;background:#e8edf5;border-radius:20px;overflow:hidden;margin-top:14px;display:none}
-.progress div{height:100%;width:0;background:#315bea;transition:width .25s}
-#status{margin-top:13px;font-weight:600;line-height:1.6;overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--border);padding:17px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:800;color:var(--primary);text-decoration:none}
+.logo span{color:#172033}
+header small{color:var(--muted)}
+main{max-width:1050px;margin:35px auto;padding:0 16px 50px}
+.intro{text-align:center;margin-bottom:25px}
+.intro h1{font-size:32px;margin:0 0 10px}
+.intro p{color:var(--muted);line-height:1.6}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 5px 20px #17203308}
+.upload{border:2px dashed #c9cbed;border-radius:13px;padding:30px 15px;text-align:center;background:#fafaff}
+.upload h3{margin:0 0 8px}
+.upload p{color:var(--muted);font-size:14px}
+input[type=file]{max-width:100%;margin-top:12px}
+button{border:0;border-radius:9px;padding:11px 17px;background:var(--primary);color:white;font-weight:700;cursor:pointer;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:#edf0ff;color:var(--primary)}
+.fileinfo{display:none;margin-top:15px;padding:13px;background:#f6f7fb;border-radius:10px;font-size:14px;line-height:1.7}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.progress-wrap{display:none;margin-top:20px}
+.progress-label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.progress{height:9px;background:#e9eaf2;border-radius:20px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--primary);transition:width .2s}
+.status{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.5}
 .results{display:none}
-.option{border:1px solid #dfe5ef;border-radius:13px;padding:18px;margin-top:15px}
-.option h3{margin:0 0 7px;font-size:18px}
-.option .description{font-size:13px;color:#697386;line-height:1.6}
-.size{font-size:27px;font-weight:800;margin:14px 0 5px}
-.saving{font-weight:700;margin:7px 0}
-.detail{font-size:13px;color:#697386;line-height:1.9}
-.download{width:100%;padding:13px;border:0;border-radius:9px;background:#eaf0ff;color:#2449bd;font-size:15px;font-weight:700;margin-top:13px;cursor:pointer}
-.tag{display:inline-block;background:#eef2ff;color:#315bea;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700}
-.note{font-size:13px;color:#697386;line-height:1.7}
-.warning{background:#fff7e8;border:1px solid #f1dfb7;border-radius:10px;padding:13px;color:#795318;font-size:13px;line-height:1.6;margin-top:15px}
-.good{color:#16804a}
-.bad{color:#b42318}
-@media(max-width:520px){
-h1{font-size:25px}
-.card{padding:18px}
-.size{font-size:24px}
+.results h2{margin:0 0 8px}
+.results-intro{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:18px}
+.versions{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.version{border:1px solid var(--border);border-radius:13px;padding:15px;background:#fff}
+.version.active{border:2px solid var(--primary);background:#fafaff}
+.version h3{margin:0 0 7px;font-size:17px}
+.version .size{font-size:23px;font-weight:800;margin:12px 0 5px}
+.version p{font-size:13px;color:var(--muted);line-height:1.5;margin:5px 0}
+.version button{width:100%;margin-top:12px}
+.preview-title{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.preview-title h2{margin:0}
+.preview-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}
+.tab{background:#edf0f7;color:#36415a}
+.tab.active{background:var(--primary);color:white}
+.preview-box{background:#343946;border-radius:12px;padding:15px;min-height:350px}
+.preview-toolbar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;color:#fff;margin-bottom:13px;font-size:13px}
+.preview-toolbar button{padding:7px 12px;background:#555d70}
+.preview-toolbar button:disabled{opacity:.35}
+.page-indicator{min-width:100px;text-align:center}
+.canvas-wrap{display:flex;justify-content:center;align-items:flex-start;min-height:280px;overflow:auto}
+#previewCanvas{display:none;max-width:100%;height:auto;background:white;box-shadow:0 3px 15px #0005}
+.preview-message{color:#fff;text-align:center;padding:80px 10px;font-size:14px}
+.notice{font-size:13px;line-height:1.7;color:var(--muted);margin-top:17px}
+.warning{background:#fff8e8;border:1px solid #f2dfb2;border-radius:10px;padding:13px;color:#77551b;font-size:13px;line-height:1.6;margin-top:15px}
+.error{display:none;background:#fff0f0;color:#a52b2b;padding:13px;border-radius:10px;margin-top:15px;font-size:14px;line-height:1.6}
+@media(max-width:700px){
+ main{margin-top:22px}
+ .intro h1{font-size:26px}
+ .versions{grid-template-columns:1fr}
+ .version{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 12px}
+ .version .size{margin:4px 0}
+ .version button{grid-column:1/-1}
+ .preview-box{padding:10px}
 }
 </style>
 </head>
-
 <body>
 <header>
-  <div class="logo">ToolNova</div>
-  <a href="/pdf/">← PDF Tools</a>
+<a class="logo" href="/">Tool<span>Nova</span></a>
+<small>Free Online PDF Tools</small>
 </header>
 
 <main>
-<section class="card">
-  <h1>Compress PDF</h1>
-  <p class="muted">Generate three compressed versions of your PDF. Compare their actual file sizes and choose which one to download.</p>
-
-  <div class="upload">
-    <strong>Select your PDF file</strong><br>
-    <input type="file" id="pdfFile" accept=".pdf,application/pdf">
-    <div class="info" id="fileInfo"></div>
-  </div>
-
-  <button class="primary" id="compressBtn" disabled>
-    Generate 3 Compression Options
-  </button>
-
-  <div class="progress" id="progress">
-    <div id="progressBar"></div>
-  </div>
-  <div id="status" aria-live="polite"></div>
+<section class="intro">
+<h1>Compress PDF</h1>
+<p>Reduce PDF file size, compare the results and choose the quality you prefer.</p>
 </section>
 
-<section class="card results" id="results">
-  <h2>Compression Results</h2>
-  <p class="muted">These are the actual sizes of the generated PDF files.</p>
+<section class="panel">
+<div class="upload">
+<h3>Upload your PDF file</h3>
+<p>Select a PDF from your device to get started.</p>
+<input id="fileInput" type="file" accept="application/pdf,.pdf">
+</div>
 
-  <div class="option">
-    <span class="tag">OPTION 1</span>
-    <h3>Standard Compression</h3>
-    <div class="description">Higher image quality with moderate compression.</div>
-    <div class="size" id="size1">Processing...</div>
-    <div class="saving" id="saving1"></div>
-    <div class="detail" id="detail1"></div>
-    <button class="download" id="download1" disabled>Download Standard PDF</button>
-  </div>
+<div class="fileinfo" id="fileInfo"></div>
 
-  <div class="option">
-    <span class="tag">OPTION 2</span>
-    <h3>Strong Compression</h3>
-    <div class="description">Smaller file size with some visible quality reduction.</div>
-    <div class="size" id="size2">Waiting...</div>
-    <div class="saving" id="saving2"></div>
-    <div class="detail" id="detail2"></div>
-    <button class="download" id="download2" disabled>Download Strong PDF</button>
-  </div>
+<div class="actions">
+<button id="compressBtn" disabled>Generate Compression Options</button>
+<button id="resetBtn" class="secondary" type="button">Reset</button>
+</div>
 
-  <div class="option">
-    <span class="tag">OPTION 3</span>
-    <h3>Extreme Compression</h3>
-    <div class="description">Prioritizes smaller file size. Fine text and image details may become blurry.</div>
-    <div class="size" id="size3">Waiting...</div>
-    <div class="saving" id="saving3"></div>
-    <div class="detail" id="detail3"></div>
-    <button class="download" id="download3" disabled>Download Extreme PDF</button>
-  </div>
-
-  <div class="warning">
-    This compressor converts PDF pages into images. Text will no longer be selectable or searchable, and links, forms and interactive features will not be preserved. Keep your original PDF.
-  </div>
+<div class="progress-wrap" id="progressWrap">
+<div class="progress-label">
+<span id="progressText">Preparing...</span>
+<span id="progressPercent">0%</span>
+</div>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+<div class="status" id="status"></div>
+</div>
+<div class="error" id="errorBox"></div>
 </section>
 
-<section class="card">
-  <h2>How it works</h2>
-  <p class="note">
-    1. Upload your PDF.<br>
-    2. Generate three compression options.<br>
-    3. Compare the actual file sizes and quality settings.<br>
-    4. Download the version you prefer.
-  </p>
-  <p class="note">There is no fixed page-count or file-size limit in this interface. Actual processing capacity depends on your device, available memory and browser.</p>
+<section class="panel results" id="results">
+<h2>Your compression options</h2>
+<p class="results-intro">Compare the actual file sizes and previews below. Choose the version that gives you the best balance between clarity and file size.</p>
+<div class="versions" id="versionCards"></div>
 </section>
+
+<section class="panel" id="previewSection" style="display:none">
+<div class="preview-title">
+<h2>PDF Quality Preview</h2>
+<span id="previewName" style="color:var(--muted);font-size:13px">Original PDF</span>
+</div>
+
+<div class="preview-tabs" id="previewTabs"></div>
+
+<div class="preview-box">
+<div class="preview-toolbar">
+<button id="prevPage" type="button">Previous</button>
+<span class="page-indicator" id="pageIndicator">Page 1 / 1</span>
+<button id="nextPage" type="button">Next</button>
+</div>
+<div class="canvas-wrap">
+<canvas id="previewCanvas"></canvas>
+<div class="preview-message" id="previewMessage">Select a version to preview.</div>
+</div>
+</div>
+<p class="notice">Use the preview to inspect text and images. You can move between pages to check the quality of the entire document.</p>
+</section>
+
+<div class="warning">
+<strong>Important:</strong> This browser-based compressor converts PDF pages into images. The resulting PDF will not have selectable or searchable text. Links, forms and interactive PDF elements will also be lost. Image quality may decrease, especially in Strong and Extreme modes. Compression is not guaranteed to make every PDF smaller.
+</div>
 </main>
 
 <script type="module">
 import * as pdfjsLib from "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc =
-  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
 
-const fileInput = document.getElementById("pdfFile");
-const fileInfo = document.getElementById("fileInfo");
-const compressBtn = document.getElementById("compressBtn");
-const statusBox = document.getElementById("status");
-const progress = document.getElementById("progress");
-const progressBar = document.getElementById("progressBar");
-const results = document.getElementById("results");
+const $ = id => document.getElementById(id);
 
-let selectedFile = null;
-let pageCount = 0;
-let outputFiles = [];
-let isProcessing = false;
+const fileInput = $("fileInput");
+const compressBtn = $("compressBtn");
+const resetBtn = $("resetBtn");
+const fileInfo = $("fileInfo");
+const progressWrap = $("progressWrap");
+const progressBar = $("progressBar");
+const progressText = $("progressText");
+const progressPercent = $("progressPercent");
+const status = $("status");
+const errorBox = $("errorBox");
+const results = $("results");
+const versionCards = $("versionCards");
+const previewSection = $("previewSection");
+const previewTabs = $("previewTabs");
+const previewCanvas = $("previewCanvas");
+const previewMessage = $("previewMessage");
+const previewName = $("previewName");
+const pageIndicator = $("pageIndicator");
+const prevPage = $("prevPage");
+const nextPage = $("nextPage");
 
-const levels = [
-  {
-    name: "Standard",
-    scale: 0.90,
-    quality: 0.72,
-    resolution: "90% rendering scale",
-    qualityText: "Higher image quality"
-  },
-  {
-    name: "Strong",
-    scale: 0.65,
-    quality: 0.48,
-    resolution: "65% rendering scale",
-    qualityText: "Medium image quality"
-  },
-  {
-    name: "Extreme",
-    scale: 0.42,
-    quality: 0.28,
-    resolution: "42% rendering scale",
-    qualityText: "Lower image quality"
-  }
+const modes = [
+ {id:"standard",name:"Standard",scale:0.90,quality:0.72,description:"Higher clarity, larger file"},
+ {id:"strong",name:"Strong",scale:0.65,quality:0.48,description:"Balanced size and clarity"},
+ {id:"extreme",name:"Extreme",scale:0.42,quality:0.28,description:"Smallest size, lower clarity"}
 ];
 
-function formatSize(bytes) {
-  if (bytes < 1024) return bytes + " B";
-  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
-  return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+let selectedFile = null;
+let originalPdf = null;
+let outputs = {};
+let activePreview = "original";
+let currentPage = 1;
+let totalPages = 1;
+let previewTask = null;
+let isProcessing = false;
+let previewRenderId = 0;
+
+function formatBytes(bytes){
+ if(bytes < 1024) return bytes + " B";
+ if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + " KB";
+ return (bytes/(1024*1024)).toFixed(2) + " MB";
 }
 
-function cleanName(name) {
-  return name.replace(/\.pdf$/i, "").replace(/[\\/:*?"<>|]/g, "-");
+function setProgress(percent,message,detail=""){
+ progressWrap.style.display = "block";
+ progressBar.style.width = Math.max(0,Math.min(100,percent)) + "%";
+ progressPercent.textContent = Math.round(percent) + "%";
+ progressText.textContent = message;
+ status.textContent = detail;
 }
 
-function clearOutputs() {
-  outputFiles.forEach(file => URL.revokeObjectURL(file.url));
-  outputFiles = [];
-  results.style.display = "none";
-
-  for (let i = 1; i <= 3; i++) {
-    document.getElementById("size" + i).textContent = "Waiting...";
-    document.getElementById("saving" + i).textContent = "";
-    document.getElementById("detail" + i).textContent = "";
-    document.getElementById("download" + i).disabled = true;
-    document.getElementById("download" + i).onclick = null;
-  }
+function showError(message){
+ errorBox.style.display = "block";
+ errorBox.textContent = message;
 }
 
-function resetProgress() {
-  progress.style.display = "none";
-  progressBar.style.width = "0%";
+function clearError(){
+ errorBox.style.display = "none";
+ errorBox.textContent = "";
+}
+
+function updateButtons(){
+ compressBtn.disabled = !selectedFile || isProcessing;
+ resetBtn.disabled = isProcessing;
 }
 
 fileInput.addEventListener("change", async () => {
-  if (isProcessing) return;
+ clearError();
+ const file = fileInput.files && fileInput.files[0];
+ if(!file) return;
 
-  clearOutputs();
-  resetProgress();
+ if(file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")){
+  showError("Please select a valid PDF file.");
+  fileInput.value = "";
+  return;
+ }
 
-  selectedFile = null;
-  pageCount = 0;
-  fileInfo.style.display = "none";
+ selectedFile = file;
+ outputs = {};
+ originalPdf = null;
+ results.style.display = "none";
+ previewSection.style.display = "none";
+ versionCards.innerHTML = "";
+ previewTabs.innerHTML = "";
+ progressWrap.style.display = "none";
+
+ fileInfo.style.display = "block";
+ fileInfo.innerHTML =
+  "<strong>File:</strong> " + escapeHtml(file.name) +
+  "<br><strong>Size:</strong> " + formatBytes(file.size) +
+  "<br><strong>Status:</strong> Reading PDF information...";
+
+ updateButtons();
+
+ try{
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const task = pdfjsLib.getDocument({data:bytes});
+  originalPdf = await task.promise;
+
+  fileInfo.innerHTML =
+   "<strong>File:</strong> " + escapeHtml(file.name) +
+   "<br><strong>Size:</strong> " + formatBytes(file.size) +
+   "<br><strong>Pages:</strong> " + originalPdf.numPages +
+   "<br><strong>Status:</strong> Ready to compress";
+
+  totalPages = originalPdf.numPages;
+  currentPage = 1;
+
+  await selectPreview("original");
+ }catch(err){
+  originalPdf = null;
+  showError("This PDF could not be opened. It may be damaged, encrypted or unsupported.");
+  fileInfo.innerHTML = "<strong>File:</strong> " + escapeHtml(file.name);
   compressBtn.disabled = true;
-  statusBox.textContent = "";
-  statusBox.className = "";
-
-  const file = fileInput.files[0];
-  if (!file) return;
-
-  if (file.type !== "application/pdf" &&
-      !file.name.toLowerCase().endsWith(".pdf")) {
-    alert("Please select a valid PDF file.");
-    fileInput.value = "";
-    return;
-  }
-
-  try {
-    statusBox.textContent = "Reading PDF information...";
-
-    // Use a fresh buffer for reading PDF information.
-    const infoBytes = await file.arrayBuffer();
-
-    const pdf = await pdfjsLib.getDocument({
-      data: new Uint8Array(infoBytes)
-    }).promise;
-
-    pageCount = pdf.numPages;
-    await pdf.destroy();
-
-    selectedFile = file;
-
-    const name = document.createElement("div");
-    name.textContent = file.name;
-
-    fileInfo.innerHTML = "";
-    const nameLine = document.createElement("div");
-    const sizeLine = document.createElement("div");
-    const pageLine = document.createElement("div");
-
-    nameLine.textContent = "File: " + file.name;
-    sizeLine.textContent = "Original size: " + formatSize(file.size);
-    pageLine.textContent = "Total pages: " + pageCount;
-
-    fileInfo.append(nameLine, sizeLine, pageLine);
-    fileInfo.style.display = "block";
-
-    compressBtn.disabled = false;
-    statusBox.textContent =
-      "Your PDF is ready. Generate all three compression options.";
-
-  } catch (error) {
-    console.error("PDF reading error:", error);
-    statusBox.textContent =
-      "Could not read this PDF: " + (error.message || String(error));
-    statusBox.className = "bad";
-    fileInput.value = "";
-  }
+ }
 });
 
-function canvasToJpeg(canvas, quality) {
-  return new Promise((resolve, reject) => {
-    canvas.toBlob(blob => {
-      if (blob) resolve(blob);
-      else reject(new Error("Could not create compressed page image."));
-    }, "image/jpeg", quality);
-  });
+function escapeHtml(value){
+ return String(value).replace(/[&<>"']/g, ch => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[ch]));
 }
 
-async function createCompressedPdf(level, levelIndex) {
-  let source = null;
+compressBtn.addEventListener("click", generateAll);
+resetBtn.addEventListener("click", resetAll);
 
-  try {
-    // Read a brand-new ArrayBuffer for every compression option.
-    // PDF.js may detach the buffer it receives, so never reuse it.
-    const freshBytes = await selectedFile.arrayBuffer();
+async function generateAll(){
+ if(!selectedFile || isProcessing) return;
 
-    source = await pdfjsLib.getDocument({
-      data: new Uint8Array(freshBytes)
-    }).promise;
+ isProcessing = true;
+ updateButtons();
+ clearError();
+ outputs = {};
+ results.style.display = "none";
+ previewSection.style.display = "none";
+ versionCards.innerHTML = "";
 
-    const output = await PDFLib.PDFDocument.create();
+ try{
+  for(let i=0;i<modes.length;i++){
+   const mode = modes[i];
+   setProgress(
+    (i/modes.length)*100,
+    "Creating " + mode.name + " version...",
+    "Processing the PDF pages. Please keep this page open."
+   );
 
-    for (let pageNumber = 1; pageNumber <= source.numPages; pageNumber++) {
-      const page = await source.getPage(pageNumber);
+   const blob = await createCompressedPdf(mode);
+   const originalSize = selectedFile.size;
+   const difference = originalSize - blob.size;
+   const percentage = originalSize > 0 ? (difference/originalSize)*100 : 0;
 
-      let canvas = null;
+   outputs[mode.id] = {
+    mode,
+    blob,
+    size:blob.size,
+    percentage,
+    difference
+   };
 
-      try {
-        const originalViewport = page.getViewport({ scale: 1 });
-        const viewport = page.getViewport({ scale: level.scale });
+   renderVersionCards();
 
-        canvas = document.createElement("canvas");
-
-        const context = canvas.getContext("2d", { alpha: false });
-
-        if (!context) {
-          throw new Error("Your browser could not create a canvas for PDF rendering.");
-        }
-
-        canvas.width = Math.max(1, Math.ceil(viewport.width));
-        canvas.height = Math.max(1, Math.ceil(viewport.height));
-
-        context.fillStyle = "#ffffff";
-        context.fillRect(0, 0, canvas.width, canvas.height);
-
-        await page.render({
-          canvasContext: context,
-          viewport: viewport,
-          background: "#ffffff"
-        }).promise;
-
-        const jpegBlob = await canvasToJpeg(canvas, level.quality);
-        const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
-
-        const embeddedImage = await output.embedJpg(jpegBytes);
-
-        const outputPage = output.addPage([
-          originalViewport.width,
-          originalViewport.height
-        ]);
-
-        outputPage.drawImage(embeddedImage, {
-          x: 0,
-          y: 0,
-          width: originalViewport.width,
-          height: originalViewport.height
-        });
-
-        // Release page image memory before moving to the next page.
-        canvas.width = 1;
-        canvas.height = 1;
-      } finally {
-        if (canvas) {
-          canvas.width = 1;
-          canvas.height = 1;
-        }
-
-        page.cleanup();
-      }
-
-      const overallProgress =
-        ((levelIndex + pageNumber / source.numPages) / levels.length) * 100;
-
-      progressBar.style.width = overallProgress.toFixed(1) + "%";
-
-      statusBox.textContent =
-        `Creating ${level.name} version: page ${pageNumber} of ${source.numPages}`;
-
-      // Allow the browser to update the screen between pages.
-      await new Promise(resolve => setTimeout(resolve, 0));
-    }
-
-    const savedBytes = await output.save({
-      useObjectStreams: true
-    });
-
-    return new Blob([savedBytes], { type: "application/pdf" });
-
-  } finally {
-    if (source) {
-      try {
-        await source.destroy();
-      } catch (cleanupError) {
-        console.warn("PDF cleanup warning:", cleanupError);
-      }
-    }
-  }
-}
-
-function showResult(index, file, level) {
-  const originalSize = selectedFile.size;
-  const difference = originalSize - file.size;
-  const percentage = (difference / originalSize) * 100;
-
-  document.getElementById("size" + (index + 1)).textContent =
-    formatSize(file.size);
-
-  const saving = document.getElementById("saving" + (index + 1));
-
-  if (difference > 0) {
-    saving.textContent =
-      `${percentage.toFixed(1)}% smaller • Saved ${formatSize(difference)}`;
-    saving.className = "saving good";
-  } else if (difference < 0) {
-    saving.textContent =
-      `${Math.abs(percentage).toFixed(1)}% larger • Increased by ${formatSize(Math.abs(difference))}`;
-    saving.className = "saving bad";
-  } else {
-    saving.textContent = "Same size as original";
-    saving.className = "saving";
+   setProgress(
+    ((i+1)/modes.length)*100,
+    mode.name + " version completed",
+    "Generated " + (i+1) + " of " + modes.length + " versions."
+   );
   }
 
-  document.getElementById("detail" + (index + 1)).textContent =
-    `Rendering scale: ${level.resolution} | JPEG quality: ${Math.round(level.quality * 100)}% | Pages: ${pageCount}`;
-
-  const button = document.getElementById("download" + (index + 1));
-  button.disabled = false;
-  button.onclick = () => downloadFile(file);
-
+  setProgress(100,"All versions are ready","Select any version below to preview and download.");
   results.style.display = "block";
-}
+  previewSection.style.display = "block";
+  renderTabs();
+  await selectPreview("standard");
 
-function downloadFile(file) {
-  const link = document.createElement("a");
-  link.href = file.url;
-  link.download = file.name;
-
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-}
-
-compressBtn.addEventListener("click", async () => {
-  if (!selectedFile || isProcessing) return;
-
-  clearOutputs();
-
-  isProcessing = true;
-  compressBtn.disabled = true;
-  fileInput.disabled = true;
-
-  progress.style.display = "block";
-  progressBar.style.width = "0%";
-
-  let completed = 0;
-
-  try {
-    for (let i = 0; i < levels.length; i++) {
-      const level = levels[i];
-
-      statusBox.textContent = `Starting ${level.name} compression...`;
-
-      const blob = await createCompressedPdf(level, i);
-
-      const file = {
-        blob: blob,
-        url: URL.createObjectURL(blob),
-        name: `${cleanName(selectedFile.name)}-${level.name.toLowerCase()}.pdf`,
-        size: blob.size
-      };
-
-      outputFiles.push(file);
-      showResult(i, file, level);
-      completed++;
-
-      statusBox.textContent =
-        `${level.name} compression completed. Actual size: ${formatSize(blob.size)}`;
-    }
-
-    progressBar.style.width = "100%";
-    statusBox.textContent =
-      "All three compression options are ready. Compare their sizes and download your preferred version.";
-
-    statusBox.className = "good";
-
-  } catch (error) {
-    console.error("Compression error:", error);
-
-    statusBox.textContent =
-      `Compression stopped after ${completed} of 3 options. Error: ${error.message || String(error)}.`;
-
-    statusBox.className = "bad";
-
-    if (completed > 0) {
-      results.style.display = "block";
-      statusBox.textContent += " You can still download the versions that completed.";
-    }
-
-  } finally {
-    isProcessing = false;
-    compressBtn.disabled = !selectedFile;
-    fileInput.disabled = false;
+ }catch(err){
+  console.error(err);
+  showError("Compression failed. Your PDF may be too large for your device memory, or your browser could not process it. Try a smaller PDF or a device with more available memory.");
+  if(Object.keys(outputs).length){
+   results.style.display = "block";
+   renderVersionCards();
+   previewSection.style.display = "block";
+   renderTabs();
   }
+ }finally{
+  isProcessing = false;
+  updateButtons();
+ }
+}
+
+async function createCompressedPdf(mode){
+ const {PDFDocument} = PDFLib;
+
+ // Read a fresh copy for every compression level.
+ const inputBytes = new Uint8Array(await selectedFile.arrayBuffer());
+ const loadingTask = pdfjsLib.getDocument({data:inputBytes});
+ const source = await loadingTask.promise;
+ const outputPdf = await PDFDocument.create();
+
+ try{
+  for(let pageNumber=1;pageNumber<=source.numPages;pageNumber++){
+   const page = await source.getPage(pageNumber);
+   const originalViewport = page.getViewport({scale:1});
+   const viewport = page.getViewport({scale:mode.scale});
+
+   const canvas = document.createElement("canvas");
+   const context = canvas.getContext("2d",{alpha:false});
+
+   canvas.width = Math.max(1,Math.floor(viewport.width));
+   canvas.height = Math.max(1,Math.floor(viewport.height));
+
+   if(!context) throw new Error("Canvas is not supported.");
+
+   context.fillStyle = "#ffffff";
+   context.fillRect(0,0,canvas.width,canvas.height);
+
+   const renderTask = page.render({
+    canvasContext:context,
+    viewport,
+    background:"#ffffff"
+   });
+
+   await renderTask.promise;
+
+   const imageBlob = await new Promise((resolve,reject)=>{
+    canvas.toBlob(blob=>{
+     if(blob) resolve(blob);
+     else reject(new Error("Could not create compressed page image."));
+    },"image/jpeg",mode.quality);
+   });
+
+   const imageBytes = new Uint8Array(await imageBlob.arrayBuffer());
+   const embeddedImage = await outputPdf.embedJpg(imageBytes);
+
+   const outputPage = outputPdf.addPage([
+    originalViewport.width,
+    originalViewport.height
+   ]);
+
+   outputPage.drawImage(embeddedImage,{
+    x:0,
+    y:0,
+    width:originalViewport.width,
+    height:originalViewport.height
+   });
+
+   page.cleanup();
+
+   canvas.width = 1;
+   canvas.height = 1;
+
+   const overall = (modes.findIndex(m=>m.id===mode.id)*100/modes.length);
+   const withinMode = pageNumber/source.numPages;
+   setProgress(
+    overall + withinMode*(100/modes.length),
+    "Creating " + mode.name + " version...",
+    "Page " + pageNumber + " of " + source.numPages
+   );
+
+   // Give the browser a chance to update its interface.
+   await new Promise(resolve=>setTimeout(resolve,0));
+  }
+
+  const outputBytes = await outputPdf.save();
+  return new Blob([outputBytes],{type:"application/pdf"});
+
+ }finally{
+  try{await source.destroy();}catch(e){}
+ }
+}
+
+function renderVersionCards(){
+ versionCards.innerHTML = "";
+
+ modes.forEach(mode=>{
+  const item = outputs[mode.id];
+  if(!item) return;
+
+  const saved = item.difference >= 0;
+  const reductionText = saved
+   ? item.percentage.toFixed(1) + "% smaller"
+   : Math.abs(item.percentage).toFixed(1) + "% larger";
+
+  const card = document.createElement("div");
+  card.className = "version" + (activePreview===mode.id ? " active" : "");
+  card.innerHTML = `
+   <div>
+    <h3>${mode.name}</h3>
+    <p>${mode.description}</p>
+    <div class="size">${formatBytes(item.size)}</div>
+    <p>${reductionText} compared with original</p>
+   </div>
+   <div>
+    <p>Original: ${formatBytes(selectedFile.size)}</p>
+    <button type="button" class="secondary preview-version">Preview</button>
+    <button type="button" class="download-version">Download PDF</button>
+   </div>
+  `;
+
+  card.querySelector(".preview-version").addEventListener("click",()=>{
+   selectPreview(mode.id);
+  });
+
+  card.querySelector(".download-version").addEventListener("click",()=>{
+   downloadVersion(mode.id);
+  });
+
+  versionCards.appendChild(card);
+ });
+}
+
+function renderTabs(){
+ previewTabs.innerHTML = "";
+
+ const originalTab = document.createElement("button");
+ originalTab.className = "tab" + (activePreview==="original" ? " active" : "");
+ originalTab.textContent = "Original";
+ originalTab.addEventListener("click",()=>selectPreview("original"));
+ previewTabs.appendChild(originalTab);
+
+ modes.forEach(mode=>{
+  if(!outputs[mode.id]) return;
+  const tab = document.createElement("button");
+  tab.className = "tab" + (activePreview===mode.id ? " active" : "");
+  tab.textContent = mode.name;
+  tab.addEventListener("click",()=>selectPreview(mode.id));
+  previewTabs.appendChild(tab);
+ });
+}
+
+async function selectPreview(id){
+ activePreview = id;
+ currentPage = 1;
+
+ renderTabs();
+ renderVersionCards();
+
+ previewName.textContent = id==="original"
+  ? "Original PDF"
+  : modes.find(m=>m.id===id).name + " compressed PDF";
+
+ await renderCurrentPage();
+}
+
+async function renderCurrentPage(){
+ const renderId = ++previewRenderId;
+
+ if(previewTask){
+  try{previewTask.cancel();}catch(e){}
+  previewTask = null;
+ }
+
+ previewCanvas.style.display = "none";
+ previewMessage.style.display = "block";
+ previewMessage.textContent = "Loading page preview...";
+
+ try{
+  let pdf;
+
+  if(activePreview==="original"){
+   pdf = originalPdf;
+  }else{
+   const output = outputs[activePreview];
+   if(!output) throw new Error("This version is not available.");
+
+   const bytes = new Uint8Array(await output.blob.arrayBuffer());
+   const task = pdfjsLib.getDocument({data:bytes});
+   pdf = await task.promise;
+  }
+
+  if(renderId !== previewRenderId) return;
+
+  totalPages = pdf.numPages;
+  currentPage = Math.min(Math.max(1,currentPage),totalPages);
+
+  const page = await pdf.getPage(currentPage);
+  const baseViewport = page.getViewport({scale:1});
+  const maxWidth = Math.min(850,window.innerWidth-65);
+  const scale = Math.min(maxWidth/baseViewport.width,1.5);
+  const viewport = page.getViewport({scale});
+
+  const canvas = previewCanvas;
+  const context = canvas.getContext("2d");
+
+  canvas.width = Math.floor(viewport.width);
+  canvas.height = Math.floor(viewport.height);
+
+  previewTask = page.render({canvasContext:context,viewport});
+  await previewTask.promise;
+  previewTask = null;
+
+  if(renderId !== previewRenderId) return;
+
+  previewCanvas.style.display = "block";
+  previewMessage.style.display = "none";
+  pageIndicator.textContent = "Page " + currentPage + " / " + totalPages;
+  prevPage.disabled = currentPage<=1;
+  nextPage.disabled = currentPage>=totalPages;
+
+ }catch(err){
+  if(err && err.name==="RenderingCancelledException") return;
+  console.error(err);
+  previewCanvas.style.display = "none";
+  previewMessage.style.display = "block";
+  previewMessage.textContent = "Preview could not be displayed. Try another version or page.";
+ }
+}
+
+prevPage.addEventListener("click",()=>{
+ if(currentPage>1){
+  currentPage--;
+  renderCurrentPage();
+ }
 });
 
-window.addEventListener("beforeunload", () => {
-  outputFiles.forEach(file => URL.revokeObjectURL(file.url));
+nextPage.addEventListener("click",()=>{
+ if(currentPage<totalPages){
+  currentPage++;
+  renderCurrentPage();
+ }
 });
+
+function downloadVersion(id){
+ const item = outputs[id];
+ if(!item) return;
+
+ const url = URL.createObjectURL(item.blob);
+ const a = document.createElement("a");
+ a.href = url;
+ a.download = selectedFile.name.replace(/\.pdf$/i,"") + "-" + id + ".pdf";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
+function resetAll(){
+ if(isProcessing) return;
+
+ selectedFile = null;
+ originalPdf = null;
+ outputs = {};
+ activePreview = "original";
+ currentPage = 1;
+ totalPages = 1;
+
+ fileInput.value = "";
+ fileInfo.style.display = "none";
+ progressWrap.style.display = "none";
+ results.style.display = "none";
+ previewSection.style.display = "none";
+ versionCards.innerHTML = "";
+ previewTabs.innerHTML = "";
+ previewCanvas.style.display = "none";
+ previewMessage.style.display = "block";
+ clearError();
+ updateButtons();
+}
+
+window.addEventListener("beforeunload",()=>{
+ if(previewTask.cancel();} catch(e){}
+  }
+  });
 </script>
 </body>
 </html>
