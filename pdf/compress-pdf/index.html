@@ -394,10 +394,12 @@ compressBtn.addEventListener("click",async()=>{
       "All three compression options are ready. Compare their actual sizes and download your preferred version.";
 
   }catch(error){
-    console.error(error);
-    statusBox.textContent =
-      "Compression failed. Your PDF may be too large for your device memory, or the browser could not process it. Please try a smaller PDF.";
+    console.error("Compression Error:", error);
 
+    statusBox.textContent =
+      "Compression failed: " + (error.message || String(error));
+
+    statusBox.style.color = "#b42318";
   }finally{
     compressBtn.disabled = false;
   }
