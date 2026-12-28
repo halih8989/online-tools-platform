@@ -607,10 +607,14 @@ function resetAll(){
  updateButtons();
 }
 
+
 window.addEventListener("beforeunload",()=>{
- if(previewTask.cancel();} catch(e){}
-  }
-  });
+ if(previewTask){
+  try{
+   previewTask.cancel();
+  }catch(e){}
+ }
+});
 </script>
 </body>
 </html>
