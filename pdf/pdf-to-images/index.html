@@ -1,1 +1,521 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF to JPG & PNG Converter Online | ToolNova</title>
+<meta name="description" content="Convert PDF pages into high-quality JPG or PNG images. Choose pages, adjust resolution and download images individually or as a ZIP.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#172033;font-family:Arial,sans-serif}
+header{background:#101a35;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center}
+header a{color:white;text-decoration:none}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:#7c9cff}
+main{max-width:1100px;margin:32px auto;padding:0 16px}
+.hero{text-align:center;margin-bottom:25px}
+.hero h1{font-size:30px;margin:0 0 9px}
+.hero p{color:#64748b;margin:0}
+.panel{background:white;border:1px solid #e5eaf2;border-radius:15px;padding:20px;margin-bottom:18px;box-shadow:0 5px 20px #17203308}
+.upload{border:2px dashed #aab9d2;text-align:center;padding:35px 15px;border-radius:12px;cursor:pointer}
+.upload:hover{border-color:#5579e8;background:#f8faff}
+.upload strong{display:block;font-size:19px;margin-bottom:8px}
+input,select,button{font:inherit}
+button{border:0;border-radius:8px;padding:10px 15px;background:#e9eef8;color:#243454;font-weight:600;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:#315de5;color:white}
+button:hover:not(:disabled){filter:brightness(.96)}
+.fileinfo{color:#526078;font-size:14px;margin-top:12px;overflow-wrap:anywhere}
+.muted{color:#718096;font-size:13px;line-height:1.5}
+.status{font-size:14px;margin-top:12px;line-height:1.5}
+.error{color:#b42318}
+.success{color:#087443}
+.section-title{font-size:18px;font-weight:750;margin-bottom:13px}
+.settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.field select,.field input{width:100%;padding:11px;border:1px solid #d5ddeb;border-radius:8px;background:white}
+.selection{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:15px 0}
+.selection input{width:190px;max-width:100%;padding:10px;border:1px solid #d5ddeb;border-radius:8px}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:13px;margin-top:16px}
+.image-card{border:1px solid #e1e7f0;border-radius:11px;padding:10px;background:#fbfcff;min-width:0}
+.image-card img{display:block;width:100%;height:175px;object-fit:contain;background:#edf1f7;border-radius:6px}
+.image-card .meta{font-size:12px;color:#64748b;margin:9px 0;overflow-wrap:anywhere}
+.image-card button{width:100%;background:#315de5;color:white}
+.progress{height:9px;background:#e8edf5;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress div{height:100%;width:0;background:#315de5;transition:width .2s}
+#workspace,#results,#progressWrap{display:none}
+footer{text-align:center;padding:25px;color:#718096;font-size:13px}
+footer a{color:#315de5;text-decoration:none}
+@media(max-width:650px){
+ main{margin:22px auto}
+ .hero h1{font-size:25px}
+ .panel{padding:14px}
+ header{padding:15px 17px}
+ .settings{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .toolbar button{flex:1}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="/">Tool<span>Nova</span></a>
+<a href="/pdf/">← PDF Workspace</a>
+</header>
+
+<main>
+<div class="hero">
+<h1>PDF to Images Converter</h1>
+<p>Convert PDF pages into high-quality JPG or PNG images.</p>
+</div>
+
+<section class="panel">
+<div class="upload" id="uploadBox">
+<strong>Choose a PDF File</strong>
+<span class="muted">Tap here to upload your PDF</span>
+<p class="muted">Your file is processed in your browser.</p>
+<input id="fileInput" type="file" accept=".pdf,application/pdf" hidden>
+</div>
+<div id="fileInfo" class="fileinfo"></div>
+<div id="status" class="status" role="status"></div>
+</section>
+
+<div id="workspace">
+<section class="panel">
+<div class="section-title">Conversion Settings</div>
+<div class="settings">
+<div class="field">
+<label for="format">Image Format</label>
+<select id="format">
+<option value="image/jpeg">JPG</option>
+<option value="image/png">PNG</option>
+</select>
+</div>
+<div class="field">
+<label for="resolution">Image Resolution</label>
+<select id="resolution">
+<option value="1">Standard (72 DPI)</option>
+<option value="1.5" selected>High (108 DPI)</option>
+<option value="2">Very High (144 DPI)</option>
+<option value="3">Ultra High (216 DPI)</option>
+</select>
+</div>
+<div class="field" id="qualityField">
+<label for="quality">JPG Quality</label>
+<select id="quality">
+<option value="0.6">60% - Smaller file</option>
+<option value="0.75">75% - Balanced</option>
+<option value="0.85" selected>85% - High quality</option>
+<option value="0.95">95% - Maximum quality</option>
+</select>
+</div>
+</div>
+<p class="muted">Higher resolution creates larger images and requires more device memory. PNG is lossless; JPG uses adjustable compression.</p>
+</section>
+
+<section class="panel">
+<div class="section-title">Choose Pages</div>
+<div class="toolbar">
+<button id="allPages">All Pages</button>
+<button id="noPages">Clear Selection</button>
+<button id="oddPages">Odd Pages</button>
+<button id="evenPages">Even Pages</button>
+</div>
+<div class="selection">
+<input id="rangeInput" type="text" placeholder="Example: 1-5, 8, 10">
+<button id="selectRange">Select Range</button>
+</div>
+<p class="muted">Enter page numbers or ranges separated by commas. Example: 1-5, 8, 10.</p>
+<div id="selectionInfo" class="muted">0 pages selected</div>
+<div class="toolbar">
+<button id="convertBtn" class="primary" disabled>Convert Selected Pages</button>
+</div>
+<div id="conversionStatus" class="status"></div>
+<div id="progressWrap">
+<div id="progressText" class="muted">Preparing...</div>
+<div class="progress"><div id="progressBar"></div></div>
+</div>
+</section>
+
+<section class="panel" id="results">
+<div class="section-title">Converted Images</div>
+<p id="resultInfo" class="muted"></p>
+<div class="toolbar">
+<button id="zipBtn" class="primary">Download All as ZIP</button>
+</div>
+<div id="zipStatus" class="status"></div>
+<div id="imageGrid" class="grid"></div>
+</section>
+</div>
+
+<section class="panel">
+<div class="section-title">How to Convert PDF to Images</div>
+<p class="muted">1. Upload your PDF file.</p>
+<p class="muted">2. Select JPG or PNG and your preferred resolution.</p>
+<p class="muted">3. Choose all pages or specific pages.</p>
+<p class="muted">4. Convert and preview your images.</p>
+<p class="muted">5. Download individual images or all images in a ZIP file.</p>
+</section>
+</main>
+
+<footer>
+ToolNova — Free Online PDF Tools<br>
+<a href="/">Home</a> · <a href="/pdf/">PDF Workspace</a>
+</footer>
+
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+const $=id=>document.getElementById(id);
+
+let pdfDocument=null;
+let originalName="document.pdf";
+let selectedPages=new Set();
+let convertedImages=[];
+let conversionRunning=false;
+let previewToken=0;
+
+const uploadBox=$("uploadBox");
+const fileInput=$("fileInput");
+
+uploadBox.addEventListener("click",()=>fileInput.click());
+
+function showStatus(message,type){
+ $("status").textContent=message;
+ $("status").className="status "+(type||"");
+}
+
+function formatSize(bytes){
+ if(bytes<1024)return bytes+" B";
+ if(bytes<1024*1024)return (bytes/1024).toFixed(1)+" KB";
+ return (bytes/1024/1024).toFixed(2)+" MB";
+}
+
+function updateSelection(){
+ $("selectionInfo").textContent=
+ selectedPages.size+" of "+pdfDocument.numPages+" pages selected";
+
+ $("convertBtn").disabled=
+ selectedPages.size===0||conversionRunning;
+}
+
+function setPages(pages){
+ selectedPages=new Set(pages);
+ updateSelection();
+}
+
+$("allPages").onclick=()=>{
+ if(!pdfDocument)return;
+ setPages(Array.from({length:pdfDocument.numPages},(_,i)=>i+1));
+};
+
+$("noPages").onclick=()=>setPages([]);
+
+$("oddPages").onclick=()=>{
+ if(!pdfDocument)return;
+ setPages(Array.from({length:pdfDocument.numPages},(_,i)=>i+1)
+ .filter(n=>n%2===1));
+};
+
+$("evenPages").onclick=()=>{
+ if(!pdfDocument)return;
+ setPages(Array.from({length:pdfDocument.numPages},(_,i)=>i+1)
+ .filter(n=>n%2===0));
+};
+
+$("selectRange").onclick=()=>{
+ if(!pdfDocument)return;
+
+ const value=$("rangeInput").value.trim();
+ if(!value)return;
+
+ const pages=new Set();
+
+ try{
+  value.split(",").forEach(part=>{
+   const p=part.trim();
+   if(!p)return;
+
+   if(p.includes("-")){
+    const bits=p.split("-");
+    if(bits.length!==2)throw Error();
+
+    const start=Number(bits[0].trim());
+    const end=Number(bits[1].trim());
+
+    if(!Number.isInteger(start)||!Number.isInteger(end)||
+       start<1||end<start||end>pdfDocument.numPages)throw Error();
+
+    for(let n=start;n<=end;n++)pages.add(n);
+   }else{
+    const n=Number(p);
+    if(!Number.isInteger(n)||n<1||n>pdfDocument.numPages)throw Error();
+    pages.add(n);
+   }
+  });
+
+  setPages([...pages]);
+  $("conversionStatus").textContent="Page selection updated.";
+  $("conversionStatus").className="status success";
+
+ }catch(error){
+  $("conversionStatus").textContent=
+   "Invalid page selection. Please check the page numbers.";
+  $("conversionStatus").className="status error";
+ }
+};
+
+fileInput.addEventListener("change",async()=>{
+ const file=fileInput.files[0];
+ if(!file)return;
+
+ if(file.type!=="application/pdf" &&
+    !file.name.toLowerCase().endsWith(".pdf")){
+  showStatus("Please select a valid PDF file.","error");
+  return;
+ }
+
+ try{
+  $("workspace").style.display="none";
+  $("results").style.display="none";
+  showStatus("Opening PDF...","");
+
+  const buffer=await file.arrayBuffer();
+
+  const loading=pdfjsLib.getDocument({
+   data:new Uint8Array(buffer)
+  });
+
+  pdfDocument=await loading.promise;
+  originalName=file.name.replace(/\.pdf$/i,"");
+
+  convertedImages=[];
+  selectedPages=new Set(
+   Array.from({length:pdfDocument.numPages},(_,i)=>i+1)
+  );
+
+  $("fileInfo").textContent=
+   file.name+" · "+pdfDocument.numPages+" pages · "+formatSize(file.size);
+
+  $("workspace").style.display="block";
+  $("results").style.display="none";
+  $("conversionStatus").textContent="";
+  $("zipStatus").textContent="";
+
+  updateSelection();
+  showStatus("PDF loaded successfully. Select your conversion settings.","success");
+
+ }catch(error){
+  console.error(error);
+  showStatus("Could not open this PDF. Please try another file.","error");
+ }
+});
+
+$("format").addEventListener("change",()=>{
+ $("qualityField").style.display=
+  $("format").value==="image/jpeg"?"block":"none";
+});
+
+function canvasToBlob(canvas,type,quality){
+ return new Promise((resolve,reject)=>{
+  canvas.toBlob(blob=>{
+   if(blob)resolve(blob);
+   else reject(new Error("Image creation failed."));
+  },type,quality);
+ });
+}
+
+function makeFileName(pageNumber,extension){
+ return originalName+"_page_"+String(pageNumber).padStart(3,"0")+"."+extension;
+}
+
+$("convertBtn").onclick=async()=>{
+ if(!pdfDocument||conversionRunning)return;
+
+ const pages=[...selectedPages].sort((a,b)=>a-b);
+ if(!pages.length)return;
+
+ conversionRunning=true;
+ updateSelection();
+
+ const format=$("format").value;
+ const quality=Number($("quality").value);
+ const scale=Number($("resolution").value);
+ const extension=format==="image/png"?"png":"jpg";
+
+ convertedImages=[];
+ $("imageGrid").innerHTML="";
+ $("results").style.display="none";
+ $("progressWrap").style.display="block";
+ $("progressBar").style.width="0%";
+ $("progressText").textContent="Starting conversion...";
+ $("conversionStatus").textContent="";
+ $("zipStatus").textContent="";
+
+ let completed=0;
+
+ try{
+  for(const pageNumber of pages){
+   const page=await pdfDocument.getPage(pageNumber);
+   const viewport=page.getViewport({scale});
+
+   const canvas=document.createElement("canvas");
+   const context=canvas.getContext("2d");
+
+   canvas.width=Math.ceil(viewport.width);
+   canvas.height=Math.ceil(viewport.height);
+
+   await page.render({
+    canvasContext:context,
+    viewport:viewport
+   }).promise;
+
+   const blob=await canvasToBlob(canvas,format,quality);
+
+   const item={
+    pageNumber,
+    blob,
+    name:makeFileName(pageNumber,extension),
+    width:canvas.width,
+    height:canvas.height
+   };
+
+   convertedImages.push(item);
+
+   addImageCard(item);
+
+   canvas.width=1;
+   canvas.height=1;
+   page.cleanup();
+
+   completed++;
+
+   const percent=Math.round(completed/pages.length*100);
+   $("progressBar").style.width=percent+"%";
+   $("progressText").textContent=
+    "Converted "+completed+" of "+pages.length+" pages";
+
+   await new Promise(resolve=>setTimeout(resolve,0));
+  }
+
+  $("results").style.display="block";
+  $("resultInfo").textContent=
+   convertedImages.length+" images created · "+
+   extension.toUpperCase()+" format · "+
+   scale+"x resolution.";
+
+  $("conversionStatus").textContent=
+   "Conversion completed successfully!";
+  $("conversionStatus").className="status success";
+
+ }catch(error){
+  console.error(error);
+  $("conversionStatus").textContent=
+   "Conversion failed. Your device may not have enough memory for this PDF. Try a lower resolution or fewer pages.";
+  $("conversionStatus").className="status error";
+
+ }finally{
+  conversionRunning=false;
+  updateSelection();
+ }
+};
+
+function addImageCard(item){
+ const card=document.createElement("div");
+ card.className="image-card";
+
+ const img=document.createElement("img");
+ const url=URL.createObjectURL(item.blob);
+ img.src=url;
+ img.alt="Converted PDF page "+item.pageNumber;
+
+ const title=document.createElement("div");
+ title.style.fontWeight="700";
+ title.style.fontSize="14px";
+ title.style.marginTop="9px";
+ title.textContent="Page "+item.pageNumber;
+
+ const meta=document.createElement("div");
+ meta.className="meta";
+ meta.textContent=
+  item.width+" × "+item.height+" px · "+formatSize(item.blob.size);
+
+ const button=document.createElement("button");
+ button.textContent="Download Image";
+ button.onclick=()=>downloadImage(item);
+
+ card.append(img,title,meta,button);
+ $("imageGrid").append(card);
+}
+
+function downloadImage(item){
+ const url=URL.createObjectURL(item.blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=item.name;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+
+$("zipBtn").onclick=async()=>{
+ if(!convertedImages.length)return;
+
+ const button=$("zipBtn");
+ button.disabled=true;
+ button.textContent="Creating ZIP...";
+ $("zipStatus").textContent="Preparing your ZIP file...";
+
+ try{
+  const zip=new JSZip();
+  const folder=zip.folder(originalName+"_images");
+
+  convertedImages.forEach(item=>{
+   folder.file(item.name,item.blob);
+  });
+
+  const blob=await zip.generateAsync({
+   type:"blob",
+   compression:"DEFLATE",
+   compressionOptions:{level:5}
+  },metadata=>{
+   $("zipStatus").textContent=
+    "Creating ZIP: "+Math.round(metadata.percent)+"%";
+  });
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=originalName+"_images.zip";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+  $("zipStatus").textContent=
+   "ZIP created successfully · "+formatSize(blob.size);
+  $("zipStatus").className="status success";
+
+ }catch(error){
+  console.error(error);
+  $("zipStatus").textContent="Could not create ZIP. Please try again.";
+  $("zipStatus").className="status error";
+
+ }finally{
+  button.disabled=false;
+  button.textContent="Download All as ZIP";
+ }
+};
+
+</script>
+</body>
+</html>
+
